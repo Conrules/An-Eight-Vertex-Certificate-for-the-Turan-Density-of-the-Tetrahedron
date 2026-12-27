@@ -1,0 +1,421 @@
+\section{Link replacement and local edits of ordered constructions}
+\label{link:appendix}
+
+We now consider the ordered three-color constructions defined below.
+Theorem~\ref{link:deletion} bounds a link expression when edges in
+each of ten orbits are deleted independently. Theorem~\ref{link:cubic}
+allows both additions and deletions and bounds the gain in density
+in terms of the largest deletion probability through a pair.
+Neither result is needed in the proof of Theorem~\ref{thm:main}.
+We use local notation throughout this appendix.
+
+\subsection{A replacement link on five roots}
+
+Write $H$ for the edge indicator of a $3$-graph and $p=\mathbb E H$ for
+its density. Sample labeled vertices independently. In a finite weighted
+graph the vertex weights are probabilities and triples with repeated
+vertices have indicator zero. On roots $0,\ldots,4$ let $W$ denote the event
+that the induced edge set is exactly
+\[
+ \{012,013,024,034,124,134,234\}.
+\]
+For an additional vertex $x$, form the integer $u(x)$ with the ten bits
+$H(i,j,x)$ in lexicographic order of $i<j$, starting at the least
+significant bit. Similarly, bit $i$ of $m(x,y)$ is $H(i,x,y)$. Let
+$\mathcal A$ be the set of $22\,185$ triples in the field \texttt{ones}
+of \texttt{in5.json}, identified by its digest in the accompanying guide. Define
+\begin{align*}
+ F(x,y)&=\mathbf 1\bigl\{(\min\{u(x),u(y)\},\max\{u(x),u(y)\},m(x,y))
+                       \in\mathcal A\bigr\},\\
+ \Psi&=\mathbb E\bigl[\mathbf 1_W(H(0,x,y)-F(x,y))\bigr],
+ \qquad R=p-\frac59+81\Psi .
+\end{align*}
+
+\begin{lemma}\label{link:safe}
+In a tetrahedron-free finite $3$-graph, whenever $W$ occurs one may
+adjoin a vertex with link $F$ and preserve tetrahedron-freeness.
+For a sequence of such graphs with weights maximizing the density on
+each graph and with $p$ approaching the Tur\'an density $\pi$ of the
+tetrahedron, one has $\liminf\Psi\ge0$.
+\end{lemma}
+
+\begin{proof}
+For each $(u,v,m)\in\mathcal A$, insert $m$ in both $M(u,v)$ and
+$M(v,u)$, initially empty sets. The following finite checks use
+\texttt{verify18.py}. No $M(u,u)$ contains zero. Loop over $u,v,w$
+with $M(u,v),M(v,w),M(w,u)$ nonempty, allowing repeated indices.
+For every choice of one mask from each set, their bitwise intersection
+is nonzero. This checks $11\,494\,549$ ordered choices. Identifying a mask with its set of nonzero bits, the two checks give
+exactly the hypotheses of Lemma~\ref{lem:masks}. Hence the new vertex
+can be added. Apply Lemma~\ref{lem:replace} with the vertex at position
+zero as $v$, multiply by $\mathbf1_W$ and average over the five roots.
+This gives $\Psi\ge-O(\sqrt{\pi-p})$ and proves the second assertion.
+\end{proof}
+
+Consequently $\limsup R\le0$ on a maximizing sequence as in the lemma
+would imply $\pi\le\frac59$. The restriction on the model in
+Theorem~\ref{link:deletion} leaves this step open.
+
+\subsection{An ordered three-color construction}
+
+We describe the construction directly in the edge convention of
+this paper. For the oriented-graph interpretation in the complementary
+convention see Razborov~\cite{RazFdF}.
+Each vertex $x$ has a uniform time $t_x\in[0,1]$, a sign
+$\sigma_x\in\{-1,1\}$ and a color $c_x\in\mathbb Z/3\mathbb Z$.
+The sign may depend on time. The color is conditionally uniform given
+time and sign, and vertex samples are independent. Write $x<y$ when
+$t_x<t_y$. Equal colors give no arc. For $x<y$ of different colors
+orient the pair from $x$ to $y$ if $c_y=c_x+\sigma_x$, and in the
+reverse direction otherwise. A triple is an edge of $H_0$ if it spans
+at least two arcs and no vertex sends out two arcs.
+
+In a tetrahedron each vertex would have outdegree at most one, giving at
+most four arcs. Three vertices of the same color would span no edge,
+and color multiplicities $2,1,1$ would give five arcs. Multiplicities
+$2,2$ would require a directed four-cycle, whereas both arcs at the
+earliest vertex have the same direction relative to that vertex.
+Thus $H_0$ is tetrahedron-free.
+
+Put $\ell_x=c_x-\sigma_x$. For $x<y<z$ the rule gives
+\begin{equation}\label{link:rule}
+ H_0(x,y,z)=
+ \begin{cases}
+ \mathbf 1\{c_z\in\{\ell_x,\ell_y\}\},&\ell_x\ne\ell_y,\\
+ \mathbf 1\{c_z=\ell_y-\sigma_y\},&\ell_x=\ell_y .
+ \end{cases}
+\end{equation}
+To see this, first suppose that $c_x=c_y$. The pairs $xz$ and $yz$
+must both be oriented. Thus $c_z\ne c_y$, and we must exclude the
+case in which $z$ sends arcs to both $x$ and $y$. This occurs exactly
+when $c_z=\ell_x=\ell_y$. For distinct marks the two colors other
+than $c_y$ are $\ell_x,\ell_y$. For equal marks the only remaining
+color is $\ell_y-\sigma_y$.
+
+Now suppose $c_x\ne c_y$. If $y$ sends an arc to $x$, then
+$c_y=\ell_x$. Since $y$ cannot send a second arc, the two possibilities
+are $c_z=c_y$ and $c_z=\ell_y$, both of which give edges. If $x$
+sends an arc to $y$, then $c_z=c_y$ is impossible. The color $c_x$
+always works, and the third color $\ell_x$ works precisely when
+$y$ sends an arc to $z$, that is, when $\ell_x\ne\ell_y$.
+If $\ell_x=\ell_y$, we have $c_x=\ell_y-\sigma_y$.
+This proves~\eqref{link:rule}.
+
+Conditional on the
+times and signs, the two marks and $c_z$ are independent and uniform.
+Hence $\mathbb E H_0=(2/3)^2+(1/3)^2=\frac59$.
+
+In fact $\Psi(H_0)=0$. To verify this, translate colors and reflect
+colors and signs together to fix root $0$ at color $0$ and sign $+1$.
+Of $5!\,6^4$ orders and assignments to the roots, $1\,856$ induce $W$.
+Place $x<y$ in the six gaps, allowing the same gap, and choose both
+signs. For each of the $1\,856\binom{7}{2}4=155\,904$ cases,
+\texttt{verify18.py} sums $F(x,y)$ over the nine color pairs and obtains five.
+The corresponding sum for $H_0(0,x,y)$ is also five by the density
+calculation above and invariance under a common translation of the
+colors. Symmetry in $x,y$ completes the check.
+
+\subsection{Ten independent deletion rates}
+
+Take consecutive intervals of lengths $a$ and $b=1-a$, with signs $+1$
+and $-1$, respectively. Encode the three colors by $0,1,2$ in the first
+interval and by $3,4,5$ in the second. The arc rule now depends only
+on these types. Modulo permutations and simultaneous color translation,
+the edges form the following ten orbits. The row $m_i$ counts ordered
+type assignments and $k_i$ counts vertices in the first interval.
+Repeated digits represent distinct samples.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+$i$&0&1&2&3&4&5&6&7&8&9\\
+Representative&001&004&012&013&015&034&035&055&335&345\\
+$m_i$&9&9&6&18&18&18&18&9&9&6\\
+$k_i$&3&2&3&2&2&1&1&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Delete each edge of orbit $i$ with probability $q_i$, independently
+over distinct triples conditional on the vertex types. Set
+\begin{align*}
+ \Delta&=\frac59-p,\qquad
+ D=27\Delta=\sum_{i=0}^9 m_i a^{k_i}b^{3-k_i}q_i,\\
+ T&=a^2b(q_7-q_2)-ab^2(q_1+q_3+q_4).
+\end{align*}
+A prime denotes differentiation in $a$ with $b=1-a$ and all rates fixed.
+
+\begin{theorem}\label{link:deletion}
+For every $a\in[0,1]$ and $q\in[0,1]^{10}$,
+\begin{equation}\label{link:corrected}
+ R+\frac32\Delta^2+ab\,T\Delta'\le0 .
+\end{equation}
+In particular, if the vertex degrees are equal almost everywhere then
+$R\le-\frac32\Delta^2$.
+\end{theorem}
+
+\begin{proof}
+We give the integer certificate for the polynomial inequality.
+Write $y_i=1-q_i$ and $Z=3^7\Psi$. Of the $6^5$ ordered root assignments,
+$93$ contain all edges of $W$ before deletion. Each induces exactly $W$,
+so triggering requires just the survival of its seven edges. Including
+the two additional types gives $93\cdot36=3\,348$ assignments.
+
+For each assignment let $E$ be the set of available edges outside the
+root triples and let $g(S)=H(0,x,y)-F(x,y)$ when precisely $S\subseteq E$
+survive there. If $i(e)$ is the orbit of $e$, the contribution to $Z$
+for an assignment with $k$ first-interval vertices is
+\[
+ a^k b^{7-k}\!
+ \prod_{e\in W}y_{i(e)}
+ \sum_{B\subseteq E}
+ \left(\sum_{S\subseteq B}(-1)^{|B|-|S|}g(S)\right)
+ \prod_{e\in B}y_{i(e)} .
+\]
+Here $e\in W$ refers to the seven prescribed edges. The formula is
+Boolean inversion followed by independence. The program
+\texttt{jointorbit19.py} uses color translation and exchange of $x,y$
+to combine equivalent assignments. A second expansion in
+\texttt{orbitreview19.py} treats all assignments directly. It subtracts
+from the anchor probability the sum of probabilities of compatible
+positive patterns, multiplying $y_i$ for required survivals and $1-y_i$
+for required deletions. The $1\,828\,767$ compatible patterns give
+$21\,669$ groups by multiplicities. Both expansions agree on all
+$51\,528$ nonzero coefficients of $Z$.
+
+Multiply the left side of \eqref{link:corrected} by $27\cdot198$.
+Using $a+b=1$ gives the homogeneous expression
+\[
+ \sum_{k=0}^7 a^k b^{7-k}C_k(y)
+ =198Z-198D(a+b)^4+11D^2(a+b)+198abD'T ,
+\]
+where $ab(a^k b^{3-k})'=ka^k b^{4-k}+(k-3)a^{k+1}b^{3-k}$.
+We check nonpositivity by bounding Bernstein coefficients from above.
+
+For each $C_k$ and each coordinate use its actual degree $n$. The
+coefficient of $q^j(1-q)^{n-j}$ in $(1-q)^i$ is $\binom{n-i}{j}$,
+by expanding $1=(q+(1-q))^{n-i}$. Apply this transform in all coordinates,
+divide each entry by the product of its $\binom nj$ factors and round
+up after scaling by $10^4$. These eight arrays contain $45\,801\,058$
+entries. In the order of coordinates and target degrees
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ i&2&3&7&5&1&4&8&9&6&0\\
+ \text{degree}&12&14&9&12&9&12&12&12&12&12
+ \end{array}
+\]
+the common array would have $94\,122\,775\,500$ entries. Elevating a
+coordinate from degree $n$ to $m$ sends entry $i$ to entry $j$ with weight
+\[
+ \binom ni\binom{m-n}{j-i}\big/\binom mj ,
+\]
+where out-of-range binomial coefficients vanish. These weights sum to
+one over $i$ by Vandermonde's identity. Round up after each elevation.
+For the interval length use unnormalized coefficients and multiply by
+$(a+b)^{22}$, giving nonnegative weights $\binom{22}{j-k}$ for
+$0\le j\le29$.
+
+To bound all completions of a prefix of indices in the indicated order,
+take the maximum along the remaining coordinates of each initial array
+and then elevate the specified coordinates. Convexity in the remaining
+coordinates and positivity of the other transforms justify this upper
+bound. More precisely, let $B_k$ be the resulting upper bound for the
+scaled coefficient from $C_k$. The exact transformations on distinct
+coordinates commute, since they act on distinct factors of the basis.
+Their entries are nonnegative, so every upward rounding preserves the
+upper bound. Thus we may discard the prefix if
+\[
+ \sum_{k=0}^{7}\binom{22}{j-k}B_k\le0\qquad(0\le j\le29).
+\]
+Otherwise we extend it by each possible next index and recompute from
+the initial arrays. The counts are
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Fixed coordinates&Prefixes checked&Requiring extension\\
+\midrule
+5&253\,500&18\,372\\
+6&238\,836&97\,313\\
+7&1\,265\,069&31\,324\\
+8&407\,212&1\,129\\
+9&14\,677&26\\
+10&338&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All basis functions are nonnegative, proving \eqref{link:corrected}.
+
+The polynomial expansion uses arbitrary-precision integers. For the
+signed 64-bit arrays, the initial transforms check the largest absolute
+input times the maximum matrix row sum against $2^{63}$. For a positive
+normalizing divisor $U$, the code first takes the floor quotient and
+remainder, checking that the quotient lies in $[-500000,500000)$ and
+$10001U<2^{63}$. Thus the scaled bounds have magnitude at most
+$5\cdot10^9$. The later matrix row sums are at most $\binom{14}{7}$
+for rates and $2^{22}$ for lengths, leaving room for upward rounding.
+
+Finally, color symmetry makes the degree constant within each interval.
+For $ab>0$ write the two degrees as $d_A,d_B$. Differentiating the
+sampling law in each of the three positions gives
+$\Delta'=3(d_B-d_A)$. Equal degrees annihilate the correction, as does
+$ab=0$ at the endpoints.
+\end{proof}
+
+\begin{remark}
+At $a=4/5$ and $q_7=q_8=1$ with all other rates zero, the same expansion
+gives $\Delta=1/75$, $d_A=124/225$, $d_B=38/75$ and
+$\Psi=10048/56953125$. Here $R=673/703125>0$ and
+$abT\Delta'=-128/46875$. Thus even $R\le0$ fails without a degree
+condition in this family. The density itself is below $\frac59$.
+\end{remark}
+
+\subsection{Adding edges when the sign varies}
+
+For the balanced cyclic construction Grenfell~\cite[Theorem 8]{Grenfell}
+uses a common-neighbor count to control additions in terms of the total
+number of deletions. We consider varying signs in the ordered model
+and impose a bound on deletions through each pair. Let $H$ be any
+tetrahedron-free perturbation on the same vertex space. We allow
+additional vertex coordinates and independent uniform seeds for each
+pair and triple. An edge is a symmetric measurable function of its
+vertices and their pair and triple seeds. Write
+\[
+ D^-=H_0(1-H),\qquad A=(1-H_0)H,\qquad
+ \eta=\mathbb E D^-,\qquad \xi=\mathbb E A .
+\]
+Let $d(x,y)$ be the conditional mean of $D^-(x,y,w)$ given the two
+vertices and their pair seed. Put $h=\operatorname{ess\,sup}d(x,y)$.
+Then $p=\frac59+\xi-\eta$.
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{link:cubic}
+If $h<\frac19$ and $\tau=9h$, then
+\[
+ \xi^2\le\frac23\tau^3\eta,\qquad
+ p\le\frac59+\frac16\tau^3 .
+\]
+If in addition $p\ge\frac59$, then $\eta\le\xi\le2\tau^3/3$.
+More generally, if the sign is constant almost everywhere on an
+interval $(r,s)$ with $0\le r\le\tau<s\le1$, then $\tau$ may be
+replaced by $r$ in all three bounds. In particular, if $r=0$,
+then $\xi=0$.
+\end{theorem}
+
+\begin{proof}
+For $x<y<z$ let $m$ be the conditional probability that an independent
+$w$ completes all three pairs of $xyz$ to edges of $H_0$. Call a triple
+exceptional when $\ell_x=\ell_y=c_z$. It is a nonedge by
+\eqref{link:rule}. For fixed sign of $w$ the number of admissible colors
+of $w$ in each position is
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Triple&$w<x$&$x<w<y$&$y<w<z$&$z<w$\\
+\midrule
+Edge&0&0&0&0\\
+Exceptional&1&1&$\mathbf 1\{\sigma_w=\sigma_y\}$&
+                   $\mathbf 1\{\sigma_z=\sigma_y\}$\\
+Other nonedge&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+We prove the table directly. The first row follows from the absence
+of tetrahedra. For a nonedge put $a=\ell_x$, $b=\ell_y$ and $c=c_z$.
+
+Suppose first that $a\ne b$. By~\eqref{link:rule}, $c$ is the third
+color. If $w<z$, the two edges $xwz,ywz$ force $\ell_w=c$.
+Indeed, $\ell_w=a$ would exclude $ywz$ and $\ell_w=b$ would exclude
+$xwz$. Conversely, $\ell_w=c$ gives both edges. It also gives $xyw$,
+since $c_y\ne b$ when $w<y$, and $c_w\ne c$ when $w>y$.
+If $z<w$, then $\ell_z\in\{a,b\}$. For $\ell_z=a$, the edge $xzw$
+forces $c_w=a-\sigma_z=b$, which gives $yzw$ and $xyw$ as well.
+The case $\ell_z=b$ is symmetric.
+
+Suppose next that $a=b$, and put $d=b-\sigma_y$. The nonedge condition
+gives $c\in\{b,c_y\}$. For $w<y$, the edge $ywz$ excludes $\ell_w=b$,
+since this would require $c=d$. The edge $xyw$ now forces
+$\ell_w=c_y$, and this choice gives all three edges. For $w>y$,
+the edge $xyw$ forces $c_w=d$. Let $u,v$ be $z,w$ in increasing order.
+As $\ell_x=\ell_y$, the two remaining conditions are both equivalent
+to $H_0(y,u,v)=1$. If $c=c_y$, then $c_u,c_v$ are the two colors
+other than $b$. When $\ell_u=b$ we have $c_v=b-\sigma_u$, and
+otherwise $c_v=\ell_u$. Hence both signs work. If $c=b$ and $u=z$,
+we need $\ell_z=d$, or equivalently $\sigma_z=\sigma_y$.
+If $c=b$ and $u=w$, we need $\ell_w\ne b$, or equivalently
+$\sigma_w=\sigma_y$. This proves the last two rows of the table.
+For a fixed sign, specifying $\ell_w$ determines $c_w$ uniquely.
+
+For $P_s(u,v)=\Pr(u<t_w<v,\ \sigma_w=s)$ the exceptional row gives
+\[
+ 3m=t_y+P_{\sigma_y}(t_y,t_z)
+          +(1-t_z)\mathbf 1\{\sigma_z=\sigma_y\}.
+\]
+On an added edge, each common completion requires a deletion. Conditioning
+on the triple with all its seeds and integrating over $w$ and its fresh
+seeds gives
+\[
+ m\le d(x,y)+d(x,z)+d(y,z)\le3h .
+\]
+Thus almost every added edge is exceptional and satisfies $t_y\le\tau$.
+Suppose that the sign is constant almost everywhere on $(r,s)$
+with $r\le\tau<s$. If $r<t_y\le\tau$, then $y$ lies in this
+interval. For $t_z<s$ the formula gives $3m=1$, while for $t_z\ge s$
+we have $3m\ge t_y+(s-t_y)=s$. Both contradict $3m\le\tau$.
+Hence almost every addition satisfies $t_y\le r$ in this case.
+
+Write $u=\tau$ in general and $u=r$ under the additional hypothesis.
+Let
+$E=\{(x,y)\mid t_x<t_y\le u,\ \ell_x=\ell_y\}$.
+Uniformity of the marks gives $|E|=u^2/6$. Define
+\begin{align*}
+ f(x,y)&=\int_{z>y} A(x,y,z)\,dz,\\
+ g(x)&=\int_{z,z'>x}\mathbf 1\{c_z=c_{z'}=\ell_x\}
+                  D^-(x,z,z')\,dz\,dz'.
+\end{align*}
+The integrals include all fresh seeds and $f$ retains the seed of $xy$.
+We have $\xi=6\int_E f$ and $\int g\le\eta/3$, since each deleted
+edge has exactly one earliest vertex.
+
+Condition on $x,y$ and their seed. If $z,z'>y$ both give additions,
+then $c_z=c_{z'}=\ell_x=\ell_y$. By \eqref{link:rule} both $xzz'$ and
+$yzz'$ are original edges, so at least one must be deleted.
+The two additions are conditionally independent, and neither of the
+latter triples uses the seed of $xy$. Integrating gives
+$f(x,y)^2\le g(x)+g(y)$ on $E$. For a fixed endpoint the total mass
+of its possible partners in either order is at most $u/3$, since the partner must have time at most $u$ and the specified mark. Therefore
+\[
+ \int_E f^2\le\frac{u}{3}\int g\le\frac{u\eta}{9},
+ \qquad
+ \xi^2=36\left(\int_E f\right)^2\le36|E|\int_E f^2\le\frac23u^3\eta .
+\]
+Here the first inequality for $\xi^2$ follows from the
+Cauchy--Schwarz inequality. Since
+$\sqrt{2u^3\eta/3}-\eta=u^3/6-(\sqrt\eta-\sqrt{u^3/6})^2$,
+we have $\xi-\eta\le u^3/6$. If $\eta\le\xi$, then
+$\xi^2\le2u^3\xi/3$, which proves the last bound.
+\end{proof}
+
+The pairwise hypothesis matters here. A small value of $\eta$ alone
+allows deletions to concentrate on a set of pairs of small measure.
+For preservation of the three independent color classes it suffices
+to have $d(x,y)<\frac19$ almost everywhere on same-color pairs. Indeed a
+monochromatic addition would be a nonexceptional nonedge with $m=1/3$,
+contradicting the sum of its three deletion bounds.
+
+\subsection{Verification of the local estimates}
+
+The command \texttt{python -B reproduce.py appendix} uses the two
+archives \texttt{Erdos500\_cross19.zip} and
+\texttt{Erdos500\_flags19.zip}. The former contains \texttt{in5.json},
+whose SHA-256 digest is given in the accompanying guide.
+The programs \texttt{verify18.py}, \texttt{jointorbit19.py} and
+\texttt{orbitreview19.py} check the replacement link, the signs of
+the elevated coefficients and the second polynomial expansion,
+respectively. As a separate check of the proof of
+Theorem~\ref{link:cubic}, \texttt{pins19.py} tests the common
+completions for all $3^3 2^3$ assignments to $x,y,z$. The three rows
+of the table have $120$, $24$ and $72$ assignments, respectively.
+For each assignment there are four positions and two signs for $w$,
+giving $1\,728$ comparisons.

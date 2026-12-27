@@ -1,0 +1,41 @@
+SHA256 f561a9d7ee9bca147094b157d202ccbdda6b9c4ab1119412612e6d93616c49e7 Erdos500_cross19.zip
+Executing verify18.py in5 0
+file in5.json 22185 entries SHA256 6ba494552522d677394314e586c272c482336bb39dae2d076c6b262076f50ac2
+PASS legal entries, self pairs, all ordered triangles 11494549 common witness bits 0
+cyclic mass numerator 0 independent derivatives /2187 9 6
+pair derivative x27, ordinary powers [0, 0, -27, -30, 6, 0] unnormalized Bernstein [0, 0, -27, -111, -135, -51]
+PASS shared-pair direction entire [0,1]
+independent degrees 13 12 largest ratio (Fraction(-9, 5), 13, 12)
+PASS independent deletions on [0,1]^2, inequalities 182 K 0
+PASS direct arcs, ordered roots 155520 trigger 1856 tests 155904
+PASS all three directional tests and ordered equality, slope bound 1 1.0
+Executing jointorbit19.py
+file in5.json 22185 entries SHA256 6ba494552522d677394314e586c272c482336bb39dae2d076c6b262076f50ac2
+orbit order [(0, 0, 1), (0, 0, 4), (0, 1, 2), (0, 1, 3), (0, 1, 5), (0, 3, 4), (0, 3, 5), (0, 5, 5), (3, 3, 5), (3, 4, 5)]
+coefficient 0 nonzero monomials 79 degrees [0, 0, 0, 0, 0, 0, 0, 0, 12, 12] grid 169
+coefficient 1 nonzero monomials 2237 degrees [0, 0, 0, 0, 0, 6, 9, 3, 9, 8] grid 25200
+coefficient 2 nonzero monomials 8991 degrees [0, 3, 0, 3, 2, 12, 12, 6, 6, 4] grid 1987440
+coefficient 3 nonzero monomials 15420 degrees [1, 9, 1, 6, 6, 9, 8, 6, 3, 2] grid 14817600
+coefficient 4 nonzero monomials 14799 degrees [3, 9, 2, 8, 12, 6, 6, 9, 1, 1] grid 27518400
+coefficient 5 nonzero monomials 7888 degrees [6, 6, 4, 6, 12, 3, 3, 3, 0, 0] grid 1426880
+coefficient 6 nonzero monomials 2237 degrees [9, 3, 8, 6, 9, 0, 0, 0, 0, 0] grid 25200
+coefficient 7 nonzero monomials 79 degrees [12, 0, 12, 0, 0, 0, 0, 0, 0, 0] grid 169
+initial size 45801058 common degrees [12, 14, 9, 12, 9, 12, 12, 12, 12, 12] common grid 94122775500
+level 5 rows 253500 failed 18372
+level 6 rows 238836 failed 97313 time 0.17
+level 7 rows 1265069 failed 31324 time 0.89
+level 8 rows 407212 failed 1129 time 0.33
+level 9 rows 14677 failed 26 time 0.3
+level 10 rows 338 failed 0 time 0.19
+PASS two opposite stages all ten rates, stage degree 29, 3/2, seconds 12.77
+Executing orbitreview19.py
+file in5.json 22185 entries SHA256 6ba494552522d677394314e586c272c482336bb39dae2d076c6b262076f50ac2
+all ordered assignments 3348 positive patterns 1828767 histogram 21669
+PASS all survival coefficients 51528
+counterexample R 673/703125 loss 1/75 degrees 124/225 38/75 correction -128/46875
+PASS direct correction and density at 31 rational inputs
+PASS links
+SHA256 3714a8cce2795a6a8cd2bc32e45d17419c032532369aaf2489b38b9bf65c753a Erdos500_flags19.zip
+Executing pins19.py
+PASS common completions {'thick': 72, 'comparisons': 1728, 'face': 120, 'thin': 24}
+PASS witness

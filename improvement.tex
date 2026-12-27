@@ -1,0 +1,378 @@
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:final}
+
+Put
+\[
+ \delta=\frac{74946169}{50000000000000},\quad
+ \alpha=\frac{199}{10^8},\quad
+ t_0=C-\alpha,\quad U_0=C-\delta=0.55685852489598.
+\]
+Then \(L<t_0<U<U_0<C<B\). The number \(U_0\) is the bound obtained
+by using only the signs in the certificate. To obtain \(U\), we will
+also use the sizes of the two lower bounds at \(U_0\).
+
+\subsection{Changing the tests in the expectation bound}
+
+The following replacements are specified by \texttt{certificate19.json}.
+First add the 44 entries \(u_j\) of \texttt{change} to the weights
+\(w_j\) in \(V_0\). Exactly 41 entries change, with
+\(0\le w_j+u_j\le10^{14}\) in every case. Thus the expectation
+argument uses nonnegative final coefficients even when the difference
+is negative.
+
+Next take the \(15\times117\) integers in \texttt{witness}, divided
+by \(10^{11}\), as \(T_3\). Take the 23 rows of \texttt{five19},
+totalling \(2\,342\) integers, divided by \(10^{12}\), as \(T_5\).
+Keep the original \(T_1\). Write \(\Delta\) for new minus old
+throughout this subsection. The resulting function is
+\begin{equation}\label{eq:replace}
+ V(s,t)=V_0(s,t)-\frac{\sum_j u_j P_j(s)}{10^{16}D}
+     +\langle\Delta J_3+\Delta J_5\rangle_s-\Delta K_5(s).
+\end{equation}
+The last difference vanishes on every card without a prescribed
+predictor. The two appearances of the new five-root test are necessary
+because \(U_X=v_X-m_X\) for this root count. The test in
+\(\mathcal R\) changes at the same time, so \eqref{eq:base}
+continues to hold. Only \(V\) and \(\mathcal R\) change, so the bounds
+on \(S,d,z\) remain valid.
+
+\subsection{Additional flag inequalities}\label{sec:outer}
+
+Write \(X_7(s,t)\) and \(X_8(J,t)\) for the following weighted sums
+on seven and eight positions, respectively. The field \texttt{degree}
+supplies 63 signed coefficients for the marked five-root terms
+\(A_j(s,t)\). Each entry of \texttt{cuts} consists of a column and
+a positive integer coefficient. Divide both kinds of coefficient
+by \(10^{14}\). Table~\ref{tab:cuts} describes all 420 columns.
+
+\begin{table}[ht]
+\centering\small
+\caption{The columns in \texttt{cuts} and their integer coefficients before division by \(10^{14}\).}
+\label{tab:cuts}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Field & Inequality & Positions & Columns & Coefficient sum\\
+\midrule
+\texttt{sq1} & One-root square & 7 & 1 & \(6\,109\,310\,709\)\\
+\texttt{sq3} & Three-root square & 7 & 41 & \(394\,820\,487\,157\)\\
+\texttt{sq5} & Five-root square & 7 & 88 & \(444\,726\,863\,642\)\\
+\texttt{plushess} & Second variation & 7 & 1 & \(492\,214\,308\)\\
+\texttt{multi} & Link replacement & 7 & 1 & \(167\,737\,120\)\\
+\texttt{sq6} & Six-root square & 8 & 189 & \(8\,383\,691\,571\)\\
+\texttt{deg6} & Marked degree & 8 & 99 & \(25\,299\,695\,498\)\\
+\midrule
+Total &&&420&\(880\,000\,000\,005\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Choose the root set uniformly among all sets of the given size.
+Average over the orders taking its induced graph to the minimum mask.
+A type-specific column vanishes on other types, so the normalization
+retains the probability of the root type.
+
+\paragraph{Squares.}
+For \(r\) roots split the remaining positions uniformly into two
+equal sides. Evaluate the same function \(f\) on each side with
+the same ordered roots and take the product. The sparse field
+\texttt{val} gives indices and integers divided by \(3000\), with
+unlisted values zero. For one, three and five roots the field
+\texttt{h} specifies the required root mask. For six roots it is
+\(-1\), since the index itself encodes the type. The index of one
+side is as follows.
+\begin{itemize}
+\item For \(r=1\), count the edges containing the root and two
+positions of the side, and add four times the edge indicator of the side.
+\item For \(r=3\), sort the attachments of the two positions as
+\(a\le b\), and write \(m\) for the three bits indicating edges through
+both positions and each root. Use \(64a+8b+m\).
+\item For \(r=5\), use the ten-bit attachment of the single position.
+\item For \(r=6\), let \(h\) be the rank of the root representative
+among the 964 masks in increasing order. For the fifteen-bit attachment
+\(a\) use \(32768h+a\).
+\end{itemize}
+Given the roots, the product has expectation equal to a square.
+
+\paragraph{Marked degrees.}
+In a \texttt{deg6} column, mark a uniform root \(i\), leaving
+\(x,y\) outside the six roots. Multiply \(e_{ixy}-t\) by the entry
+at \(6h+i\), equal to \(1\) or \(-1\) when listed and zero otherwise.
+The verifier checks that the weighted sum of these entries is constant
+on each orbit of the mark. At \(t=p\), this column and
+the signed terms in \texttt{degree} have expectation zero by
+\eqref{eq:stationarity}.
+
+\paragraph{Second variation.}
+For \texttt{plushess} use four-root mask \(2^2-1\).
+The six-bit attachments of \(x,y,z\) index its 64 entries.
+Divide by \(3000\) to obtain \(f_x,f_y,f_z\) and take
+\[
+ \left(\frac{55687}{100000}-e_{xyz}\right)
+             \frac{f_xf_y+f_yf_z+f_zf_x}{3}.
+\]
+Its conditional mean is nonnegative by \eqref{eq:hessian}, since
+\(p\le B<55687/100000\).
+
+\paragraph{Link replacement.}
+For \texttt{multi} take five roots with mask \(237\) and distinguished
+root \(v=1\). Sort the outside attachments as \(a\le b\), and let \(m\)
+be the five bits of \(e_{ixy}\) over the roots. Put
+\[
+ F(x,y)=\mathbf1\{2^{15}a+2^5b+m\in\texttt{on}\}.
+\]
+The column is \(e_{vxy}-F(x,y)\).
+For \(a\le b\), put \(m\) in \(\mathcal M(a,b)=\mathcal M(b,a)\)
+if \(2^{15}a+2^5b+m\) belongs to \texttt{on}. We identify \(m\)
+with its set of nonzero bits. Among the \(894\) distinct keys there
+is no key with both
+\(a=b\) and \(m=0\), excluding loops. For each ordered triple of
+attachments, list all choices of one positive mask on each pair.
+All \(3\,289\) ordered choices, including possible repeated attachments,
+have nonzero bitwise intersection. Thus Lemmas~\ref{lem:masks} and~\ref{lem:replace} apply,
+with the roots indexed from zero.
+
+Along any maximizing sequence with \(L<p\le B\), unconditional averaging gives
+\begin{equation}\label{eq:outer}
+ \mathbb E X_7(s,p)+\mathbb E X_8(J,p)\ge-o(1).
+\end{equation}
+
+\subsection{Bounding eight-position terms by deletion averages}
+
+For each six-root square in \(X_8\), replace \(f_x f_y\) by
+\((f_x^2+f_y^2)/2\). This can be averaged over cards by taking six
+roots on a card and squaring the value on its one remaining position.
+For the degree terms combine the signed coefficients for the same
+root type and mark into \(c_i\), including their weights. Use
+\[
+ c_i(e_{ixy}-t)\le\max(c_i,0)-tc_i .
+\]
+The right side requires only the marked roots. Denote the sum of
+the resulting card terms by \(Y_7(s,t)\). Each six-set has two choices
+of the retained outside position, so
+\(2\binom86=8\cdot7\) gives the pointwise bound
+\begin{equation}\label{eq:cost}
+ X_8(J,t)\le\langle Y_7(\cdot,t)\rangle_J .
+\end{equation}
+
+\subsection{Combining the two comparisons}
+
+Put \(R_7(s,t)=V(s,t)-X_7(s,t)-\delta W_7(s)\). For a seven-position
+row \(s\) and an eight-position row \(J\) of class II, respectively,
+define
+\begin{align}
+ \psi_1(s,t)&=R_7(s,t)+2d(s)/D-Y_7(s,t),\label{eq:diag}\\
+ \psi_2(J,t)&=\langle R_7(\cdot,t)\rangle_J+z(J)/D-X_8(J,t).
+ \label{eq:polar}
+\end{align}
+Let \(\phi(t)\) be the minimum of all the numbers in~\eqref{eq:diag}
+and~\eqref{eq:polar}.
+
+\begin{lemma}\label{lem:combine}
+The function \(\phi\) is concave. Along any sequence of weighted
+maximizers with \(L<p\le B\) and \(p\to\pi\), we have
+\[
+ \phi(p)\le (U_0-p)\omega+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+For each fixed row the expression in~\eqref{eq:diag} or~\eqref{eq:polar}
+is affine in \(t\). Taking the minimum over the rows gives a concave
+function.
+
+Fix an eight-position graph \(J\) and put
+\[
+ \mathcal Q(J,t)=B-S(J)+\langle R_7(\cdot,t)\rangle_J-X_8(J,t).
+\]
+If \(J\) is in class I, the first bound in~\eqref{eq:branches}
+and~\eqref{eq:cost} give \(\mathcal Q(J,t)\ge\langle \psi_1(\cdot,t)\rangle_J\).
+If \(J\) is in class II, the second bound in~\eqref{eq:branches}
+gives \(\mathcal Q(J,t)\ge \psi_2(J,t)\). Thus \(\mathcal Q(J,t)\ge\phi(t)\) for
+every \(J\). We can now average over all \(J\) without conditioning
+on the class. Since \(\mathbb E W_7=\omega\), it follows from
+\eqref{eq:base} and~\eqref{eq:outer} that
+\begin{align*}
+ \phi(p)&\le\mathbb E \mathcal Q(J,p)\\
+ &\le (C-p)\omega-\delta\omega
+      -\mathbb E X_7(s,p)-\mathbb E X_8(J,p)+o(1)\\
+ &\le (U_0-p)\omega+o(1).
+\end{align*}
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+Let \(\beta=4.9530\cdot10^{-10}\). Then
+\(\phi(t_0)\ge0\), \(\phi(U_0)\ge\beta\) and \(\phi(B)\ge\beta\).
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+There are \(1\,313\,370\) ordinary seven-position rows and \(13\,123\)
+additional rows with a predictor. Whenever a predictor is prescribed,
+the corresponding row replaces the ordinary row in the average in
+\eqref{eq:polar}. The two lists of \(80\,947\) and \(81\,125\)
+eight-position rows are checked separately. We use the latter list
+because it is obtained by the exhaustive enumeration in
+Section~\ref{sec:base}.
+
+Table~\ref{tab:signs} gives lower bounds for the two minima, rounded
+down from the rational values. The first row uses the two adjusted
+minima computed by \texttt{checkbound19.py} after subtracting the
+terms involving \(\delta W_7\). The other two rows use
+\texttt{review19.py}, which reverses the labeling of the positions
+and recomputes the additional terms. We give the rounding argument
+in Section~\ref{sec:verification}.
+
+\begin{center}
+\begin{minipage}{.88\linewidth}
+\centering\small
+\captionsetup{hypcap=false,skip=4pt}
+\captionof{table}{Lower bounds for the two comparisons.}\label{tab:signs}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\(t\) & \(\min_s \psi_1(s,t)\) & \(\min_J \psi_2(J,t)\)\\
+\midrule
+\(t_0=0.55685803381936\) & \(5.4778\cdot10^{-12}\) & \(1.1193\cdot10^{-14}\)\\
+\(U_0=0.55685852489598\) & \(4.9530\cdot10^{-10}\) & \(6.4661\cdot10^{-10}\)\\
+\(B=0.55686138\) & \(3.3199\cdot10^{-9}\) & \(3.9204\cdot10^{-9}\)\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+The result follows by taking the smaller entry in each row.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By the blow-up argument it remains to prove the upper bound on \(\pi\).
+We may assume that \(\pi>t_0\). Choose weighted maximizers with
+\(p\to\pi\). Eventually \(p>t_0>L\), so Section~\ref{sec:base}
+gives \(p\le B\). By~\eqref{eq:weight}, we may pass to a subsequence
+on which \(\omega\to w_*\) for some \(0<w_*\le M\).
+Since \(\phi\) is the minimum of finitely many affine functions, it is
+continuous. Letting \(p\to\pi\) in Lemma~\ref{lem:combine} gives
+\[
+ \phi(\pi)\le (U_0-\pi)w_* .
+\]
+By concavity and Lemma~\ref{lem:finite}, we have \(\phi(t)\ge\beta\)
+for \(U_0\le t\le B\). Hence \(\pi<U_0\). Applying concavity on
+\([t_0,U_0]\) now gives
+\[
+ \beta\,\frac{\pi-t_0}{U_0-t_0}\le\phi(\pi)\le (U_0-\pi)M .
+\]
+Solving for \(\pi\), we obtain
+\[
+ \pi\le U_0-\frac{\beta(U_0-t_0)}{M(U_0-t_0)+\beta}<U .
+\]
+For the last inequality, substitute \(10^{14}(U-t_0)=49\,065\,807\),
+\(10^{14}(U_0-t_0)=49\,107\,662\) and \(10^{14}(U_0-U)=41\,855\)
+into \(\beta(U-t_0)>M(U_0-U)(U_0-t_0)\).
+\end{proof}
+
+\section{Arithmetic and reproduction}\label{sec:verification}
+
+\subsection{Rounding an affine function outside its original interval}
+
+Both \(t_0\) and \(U_0\) are less than \(C\). The signs checked
+at \(C,B\) alone give no information to the left of \(C\). To evaluate
+the affine functions there, \texttt{rankreview16.py} exports the floors of \(DV_0(s,C)\)
+and \(DV_0(s,B)\). Let \(\ell(s)\) be the integer lower bound on
+\(D(V-V_0)\) obtained from \eqref{eq:replace}. It is the same at
+both endpoints. For the weight changes, round the signed quantities
+being subtracted upwards. For the changes to the two tests, round
+\(D\Delta J_r(h)/7\) downwards on each card, and round
+\(-D\Delta K_5(s)\) downwards once. The two stored floors, with this
+correction added, give
+\[
+ v_0=\lfloor DV_0(s,C)\rfloor+\ell(s),\qquad
+ v_1=\lfloor DV_0(s,B)\rfloor+\ell(s).
+\]
+Neither includes \(2d(s)\). For \(a\ge0\), affine extrapolation gives
+\begin{equation}\label{eq:extrapolation}
+ DV(s,C-a)\ge v_0+\frac{a}{B-C}(v_0-v_1-1).
+\end{equation}
+Indeed \(DV_0(s,C)+\ell(s)\ge v_0\), while
+\(DV_0(s,B)+\ell(s)<v_1+1\). The latter is multiplied by a negative
+coefficient. The unit lost to rounding must therefore be inside the
+parentheses. This matters here since \(\delta>B-C\).
+
+\subsection{Integer checks}
+
+The first implementation uses \(2520\cdot10^{14}\) as a common unit,
+with \(D/(2520\cdot10^{14})=98/25\). It rounds the subtracted terms
+upwards. For the ordinary squares it first sums the weighted products
+and then divides by \(3000^2\). The role counts for one, three and
+five roots are \(7\cdot10\), \(35\cdot3\cdot6\) and
+\(21|\operatorname{Aut}(\eta)|\), respectively, for root type \(\eta\)
+in the last case. The four-root variation uses the additional factors
+\(10^5\) and \(3\). The program \texttt{slope19.py} checks the exact
+integer \(7\cdot10^{12}W_7(s)\) for each card.
+
+For a signed six-root coefficient, let \(c^+\) and \(c^-\) be the
+sums of the positive weights and of the absolute values of the negative
+weights at the given mark, respectively. The first program uses
+\[
+ -t(c^+-c^-)\le Bc^--t_0c^+ \qquad (t_0\le t\le B).
+\]
+For a class II row it adds \((c^+-c^-)e_{ixy}\). For a seven-position
+row it adds \(\max\{c^+-c^-,0\}\). Thus the integer upper bounds used
+for the two subtracted degree terms are valid throughout the interval.
+The function in~\eqref{eq:diag} itself uses the exact affine expression
+at \(t\), so the use of this estimate at \(t_0\) does not affect the
+concavity argument.
+
+The second implementation uses a single arbitrary-precision dot
+product for the changes of the 44 coefficients and retains the
+fraction in \eqref{eq:extrapolation}. It reconstructs the new tests,
+root orders and flag entries. For fixed-width intermediate arrays the
+sum of positive integer weights is less than \(9\cdot10^{11}\), and
+each entry of a square factor before division is at most \(3000\)
+in absolute value. Thus each weighted Gram entry has magnitude below
+\(8.1\cdot10^{18}<2^{63}\). Quotients and remainders are separated
+before multiplication by role counts. Every signed five-root degree
+coefficient has magnitude below \(2\cdot10^{11}\). Final comparisons
+use Python integers after clearing denominators. Decimal output is
+diagnostic only.
+
+\subsection{Verifying the certificate}
+
+The three certificate archives and the programs are supplied with the
+paper. The commands below use Python with assertions enabled.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Calculation\\
+\midrule
+\texttt{python -B reproduce.py replay} & Check the saved rows.\\
+\texttt{python -B reproduce.py rebuild} & Recompute the card tables and the first list.\\
+\texttt{python -B reproduce.py complete} & Also enumerate all pairs of highest cards.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rebuild reconstructs the \(80\,947\) records from the saved
+positions, verifies \(2\,652\,986\) endpoint integers and recomputes
+the exchange bounds. It checks the \(81\,125\) records in the second
+list using the stored arrays. The complete calculation regenerates
+this list and compares all graph masks, card indices and integer
+slacks with the stored arrays. This enumeration is needed to establish
+coverage. The two implementations share the flag data and some of the
+preprocessing. Neither requires the optimization program used to
+select the coefficients.
+
+The supplied logs record a rebuild and a separate exhaustive
+enumeration. The three array digests in the enumeration log agree
+with the arrays used for the rebuild. The two programs in the main
+certificate print \(U_0\). The command \texttt{python -B check\_data.py}
+checks the archive digests and saved arrays, compares
+Tables~\ref{tab:cuts} and~\ref{tab:signs} with the coefficients and
+logs, and verifies the final strict inequality in the proof of
+Theorem~\ref{thm:main} using rational arithmetic.
+
+\subsection{Scope of the estimates}
+
+There are two separate obstacles to reaching \(\frac59\) by the same
+comparison. First, Lemma~\ref{lem:base-swap} is sharp even for scalar
+predictions. A stronger exchange estimate would need to use additional
+properties of the flag vectors. Second, the sign of a link replacement
+is an assertion about an extremizing sequence. A positive average over
+the full sequence gives no such sign on the samples that reach the
+second branch. This is why the proof of Theorem~\ref{thm:main}
+retains both branches until it has established a single inequality.
+The appendix examines a particular link functional in models where the
+probabilities can instead be computed directly.

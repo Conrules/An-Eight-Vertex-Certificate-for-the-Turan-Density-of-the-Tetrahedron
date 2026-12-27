@@ -2,6 +2,16 @@
 
 Chengshuo Qiao, Zhijun Lu and Qirui Ying
 
+[Read the paper](Tetrahedron.pdf) · [LaTeX source](Tetrahedron.tex) · [Download the complete verification package](https://github.com/Conrules/An-Eight-Vertex-Certificate-for-the-Turan-Density-of-the-Tetrahedron/releases/download/v1.0/Tetrahedron-with-certificates.zip)
+
+## Download for verification
+
+Download **[Tetrahedron-with-certificates.zip](https://github.com/Conrules/An-Eight-Vertex-Certificate-for-the-Turan-Density-of-the-Tetrahedron/releases/download/v1.0/Tetrahedron-with-certificates.zip)** from [Release v1.0](https://github.com/Conrules/An-Eight-Vertex-Certificate-for-the-Turan-Density-of-the-Tetrahedron/releases/tag/v1.0) and extract it once. Run the commands below from the extracted directory. Leave the three ZIP files in `certificates/` intact.
+
+The complete package includes the large main certificate, `certificates/Erdos500_upper19.zip`. A Git clone or GitHub’s **Code → Download ZIP** contains the paper, sources, scripts, logs and two smaller archives. To use an existing checkout, copy the main certificate from the complete package into `certificates/`.
+
+The SHA-256 digest of the complete package is `b9d77246fe30d4c4b289e52294a0cec4f5c366a8d5c0e6f55a1c9405e4431e2d`.
+
 ## Paper
 
 Open `Tetrahedron.pdf`. Theorem 1.1 gives the computer-assisted upper bound
@@ -18,7 +28,7 @@ pdflatex -no-shell-escape -halt-on-error Tetrahedron.tex
 
 ## From the recorded endpoints to Theorem 1.1
 
-The three nested ZIP files are unchanged. Their internal notes and logs refer to earlier intermediate bounds. The original main verifier reports U₀ = 0.55685852489598. The proof uses the remaining positive margins to obtain a smaller upper bound U. The calculations below use exact rational arithmetic.
+The three nested ZIP files in the complete package are unchanged. Their internal notes and logs refer to earlier intermediate bounds. The original main verifier reports U₀ = 0.55685852489598. The proof uses the remaining positive margins to obtain a smaller upper bound U. The calculations below use exact rational arithmetic.
 
 1. In `logs/rebuild.log`, use the full list of 81,125 records. At t₀ = 0.55685803381936 take the two values on the first `exact adjusted minima` line of the full run of `checkbound19.py`. Both are positive. They already include the subtraction involving δW₇.
 2. At U₀ and B, the two endpoint lines of the full run of `review19.py` give lower bounds of at least β = 4.9530 × 10⁻¹⁰. The label `polar` denotes the class II comparison.
@@ -28,7 +38,7 @@ The three nested ZIP files are unchanged. Their internal notes and logs refer to
 
 ## Verification
 
-Keep the ZIP files in `certificates` intact. The small consistency check and the full verification serve different purposes. The former reads the data and recorded runs. A full run regenerates the host list and evaluates the inequalities. The scripts verify the archive digests before processing the data. `SHA256SUMS` covers all files in the distribution except itself.
+Keep the ZIP files in `certificates` intact. The small consistency check and the full verification serve different purposes. The former reads the data and recorded runs. A full run regenerates the host list and evaluates the inequalities. The scripts verify the archive digests before processing the data. The complete package and the Git checkout each have their own `SHA256SUMS` for the files distributed with them.
 
 Use a 64-bit Python installation (3.11 or later) with assertions enabled. The supplied runs used CPython 3.12.14 and the packages in `requirements.txt`. Leave PYTHONOPTIMIZE and VERIFY16_STOP_UNIX unset. The programs work offline once the dependencies have been installed. The full enumeration needs a writable working directory, enough memory and temporary storage, and can take several hours. No optimization software is required.
 

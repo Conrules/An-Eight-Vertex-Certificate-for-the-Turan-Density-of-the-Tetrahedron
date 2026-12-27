@@ -1,0 +1,299 @@
+PASS manifest SHA256SUMS 25 17dd8987a0a089fc7939b945d02e750a976aee5aa36253028de8595e7e8b9f1f
+PASS manifest EXTRA16 9 49951fb83c9f364a093674a8670a9e3e83cb002562f530db72bee53f77bcfc51
+PASS manifest TOOLS17 14 a056d54daa028631aec4dc3dfa474d6fb946b816fe1a33eafbdd19990868e53b
+PASS manifest FINAL17 8 fa6f9e54117df8e225de59d7ac2a8f98788688a3a2caee220f6068b0e759591f
+type, edges, b [(0, 0, 6), (1, 1, 7), (2, 2, 0), (3, 3, 5), (4, 3, 5), (5, 2, 0), (6, 3, 2), (7, 4, 11), (8, 4, 5), (9, 5, 5), (10, 6, 4), (11, 3, 0), (12, 4, 4), (13, 4, 7), (14, 5, 9), (15, 5, 7), (16, 4, 7), (17, 5, 5), (18, 6, 7), (19, 6, 5), (20, 5, 8), (21, 6, 8), (22, 7, 4)]
+prior cost at most 784437619281/196000000000000 0.004002232751433674 five types checked, legal labellings 768
+six 964 19777533979 98750130968542340 sec 0.69
+tables complete 4.51 mem n/a
+direct seven 1313370 796e5e930493a9e10912512bbdfec0a0299e51a7a1b7da1c7bddfe7d961f44e3
+6 masks 477965 representatives 964 maps 694080
+7 representatives 1313370 classes 1295600 6+1 attachments 13051375
+five-root predictors 13123 entries 147832 expanded 1065348
+audit labelled four 242431 11366 columns 117 4.4 s
+audit group 0 (24, 1281, 1281) caps -644127767 867069049 hash b2cc08c9b9efd51a43dbadca7177fdb920e93fbc6ff767802b5c478e1c2b7499 mem n/a s 28.7
+audit group 1 (6, 3435, 3435) caps -694814966 1206003171 hash f33fb354390b50ed9afb852fad76690ec604ff4fc61b978c758d95e3644580cc mem n/a s 68.6
+audit group 2 (4, 4242, 4242) caps -783639816 1203869764 hash 413888d8265f9adf2f04fbbc00e00be40c0d6ddd26e6f2c42a5c7c08655fa2a5 mem n/a s 105.8
+audit group 3 (6, 2408, 2408) caps -661678081 1264556915 hash 9fd8a63dbd27f9abc8f0072bafb50f770ab2a98fd8a313da64a0f336b7352353 mem n/a s 123.7
+integer seed 49000000 time 3.48
+four potentials 0 time 5.43
+four potentials 1 time 8.12
+four potentials 2 time 11.02
+four potentials 3 time 12.32
+balanced shared 1313370 seconds 34.01 range [0.00040604 0.05281226 0.06794826 0.08384027 0.22662068] e118217fe7431bb471f023df71b41fa690ab5656b84fc9a2d170791d67264a41
+grid 1000000000 q7 max 223864969539456000
+goal 27843069/50000000 lo 768402843822 upper 1264556915000 filtered goal 27843069/50000000
+caps1/3 0.0016969444085714286 0.46460938212761904 types 304
+integer safety before multiplier squared 1808923200 11378038869120 962464631456160 norm bounds 50247727805044 1896339807177793439 6820185880
+audit cert target 27843069/50000000 multiplier 8 memory n/a
+independent five-prefix [2.20586667e-07 1.56846511e-03 1.14799256e-01 3.58129372e-01] s 5.5
+independent common mask active 228497 max 1.2459487309228572 s 10.9 mem n/a
+integer prefilter bmi2 True absolute bound 3488039002750256 steps 210
+direct row cross-check 1024 passed
+fast cross-check 1024 passed
+batches 0 hits 16301775 s 21.45 mem n/a
+batches 30 hits 31613215 s 34.58 mem n/a
+batches 90 hits 60162257 s 64.59 mem n/a
+batches 180 hits 99108793 s 100.8 mem n/a
+batches 900 hits 365116300 s 348.92 mem n/a
+batches 1800 hits 640688166 s 628.61 mem n/a
+batches 2700 hits 885261868 s 917.17 mem n/a
+batches 3600 hits 1108165924 s 1134.8 mem n/a
+batches 4500 hits 1317808233 s 1340.28 mem n/a
+batches 5400 hits 1511477382 s 1530.75 mem n/a
+batches 6300 hits 1695560028 s 1741.71 mem n/a
+batches 7200 hits 1868346999 s 1928.93 mem n/a
+batches 8100 hits 2029035418 s 2093.75 mem n/a
+batches 9000 hits 2183857179 s 2267.96 mem n/a
+batches 9900 hits 2330777441 s 2424.33 mem n/a
+batches 10800 hits 2468791998 s 2568.48 mem n/a
+batches 11700 hits 2601097683 s 2700.69 mem n/a
+batches 12600 hits 2728001545 s 2821.16 mem n/a
+batches 13500 hits 2848760802 s 2946.76 mem n/a
+batches 14400 hits 2965701758 s 3073.0 mem n/a
+batches 15300 hits 3076606381 s 3194.09 mem n/a
+batches 16200 hits 3181967858 s 3310.11 mem n/a
+batches 17100 hits 3283168647 s 3426.3 mem n/a
+batches 18000 hits 3379335070 s 3532.07 mem n/a
+batches 18900 hits 3471058294 s 3636.46 mem n/a
+batches 19800 hits 3559169157 s 3734.74 mem n/a
+batches 20700 hits 3644508039 s 3831.88 mem n/a
+batches 21600 hits 3725342075 s 3921.45 mem n/a
+batches 22500 hits 3801273730 s 4002.75 mem n/a
+batches 23400 hits 3876904943 s 4082.79 mem n/a
+batches 24300 hits 3946524235 s 4165.71 mem n/a
+batches 25200 hits 4013526399 s 4242.19 mem n/a
+batches 26100 hits 4080569918 s 4319.6 mem n/a
+batches 27000 hits 4143158970 s 4393.49 mem n/a
+batches 27900 hits 4204024109 s 4466.11 mem n/a
+batches 28800 hits 4261555348 s 4534.31 mem n/a
+batches 29700 hits 4317805180 s 4601.79 mem n/a
+batches 30600 hits 4370412594 s 4665.78 mem n/a
+batches 31500 hits 4420745937 s 4725.7 mem n/a
+batches 32400 hits 4469595857 s 4786.53 mem n/a
+batches 33300 hits 4516692673 s 4843.94 mem n/a
+batches 34200 hits 4561544510 s 4899.7 mem n/a
+batches 35100 hits 4605642799 s 4954.45 mem n/a
+batches 36000 hits 4647408692 s 5008.05 mem n/a
+batches 36900 hits 4687376999 s 5059.62 mem n/a
+batches 37800 hits 4726523411 s 5110.3 mem n/a
+batches 38700 hits 4764325088 s 5160.17 mem n/a
+batches 39600 hits 4800260711 s 5204.2 mem n/a
+batches 40500 hits 4833884944 s 5243.61 mem n/a
+batches 41400 hits 4865534591 s 5281.66 mem n/a
+batches 42300 hits 4897442941 s 5320.47 mem n/a
+batches 43200 hits 4927216448 s 5358.19 mem n/a
+batches 44100 hits 4956387163 s 5395.82 mem n/a
+batches 45000 hits 4983699249 s 5431.9 mem n/a
+batches 45900 hits 5010698034 s 5467.54 mem n/a
+batches 46800 hits 5036083154 s 5503.07 mem n/a
+batches 47700 hits 5061592993 s 5537.05 mem n/a
+batches 48600 hits 5085361568 s 5568.25 mem n/a
+batches 49500 hits 5108525385 s 5601.13 mem n/a
+batches 50400 hits 5130644946 s 5631.88 mem n/a
+batches 51300 hits 5152355082 s 5660.8 mem n/a
+batches 52200 hits 5172335123 s 5686.0 mem n/a
+batches 53100 hits 5192076803 s 5710.96 mem n/a
+batches 54000 hits 5210555137 s 5735.13 mem n/a
+batches 54900 hits 5228179626 s 5758.95 mem n/a
+batches 55800 hits 5245212103 s 5782.48 mem n/a
+batches 56700 hits 5261453750 s 5806.88 mem n/a
+batches 57600 hits 5276892855 s 5829.62 mem n/a
+batches 58500 hits 5291486058 s 5851.22 mem n/a
+batches 59400 hits 5305662361 s 5872.27 mem n/a
+batches 60300 hits 5318887052 s 5891.97 mem n/a
+batches 61200 hits 5332060684 s 5912.02 mem n/a
+batches 62100 hits 5344368783 s 5931.11 mem n/a
+batches 63000 hits 5356339880 s 5950.52 mem n/a
+batches 63900 hits 5367661182 s 5968.06 mem n/a
+batches 64800 hits 5378922333 s 5985.68 mem n/a
+batches 65700 hits 5389254921 s 6001.5 mem n/a
+batches 66600 hits 5399072479 s 6017.53 mem n/a
+batches 67500 hits 5408573100 s 6032.21 mem n/a
+batches 68400 hits 5417428768 s 6046.76 mem n/a
+batches 69300 hits 5426182924 s 6061.43 mem n/a
+batches 70200 hits 5434246732 s 6074.84 mem n/a
+batches 71100 hits 5442122381 s 6086.61 mem n/a
+batches 72000 hits 5449649339 s 6098.07 mem n/a
+batches 72900 hits 5456952207 s 6109.48 mem n/a
+batches 73800 hits 5463890589 s 6120.2 mem n/a
+batches 74700 hits 5470621076 s 6131.56 mem n/a
+batches 75600 hits 5476727443 s 6141.53 mem n/a
+batches 76500 hits 5482703658 s 6151.83 mem n/a
+batches 77400 hits 5488321368 s 6161.33 mem n/a
+batches 78300 hits 5494044020 s 6170.9 mem n/a
+batches 79200 hits 5499190277 s 6179.74 mem n/a
+batches 80100 hits 5504217055 s 6188.55 mem n/a
+batches 81000 hits 5508931159 s 6196.7 mem n/a
+batches 81900 hits 5513284856 s 6204.89 mem n/a
+batches 82800 hits 5517428844 s 6212.68 mem n/a
+batches 83700 hits 5521500939 s 6220.18 mem n/a
+batches 84600 hits 5525326000 s 6227.39 mem n/a
+batches 85500 hits 5529097710 s 6234.54 mem n/a
+batches 86400 hits 5532488212 s 6241.12 mem n/a
+batches 87300 hits 5535851937 s 6247.76 mem n/a
+batches 88200 hits 5539098475 s 6254.53 mem n/a
+batches 89100 hits 5542053184 s 6261.04 mem n/a
+batches 90000 hits 5544853383 s 6267.51 mem n/a
+batches 90900 hits 5547602247 s 6274.03 mem n/a
+batches 91800 hits 5550237754 s 6280.44 mem n/a
+batches 92700 hits 5552602708 s 6286.58 mem n/a
+batches 93600 hits 5554971435 s 6292.73 mem n/a
+batches 94500 hits 5557114517 s 6298.79 mem n/a
+batches 95400 hits 5559141978 s 6304.08 mem n/a
+batches 96300 hits 5561110794 s 6309.17 mem n/a
+batches 97200 hits 5562942185 s 6314.07 mem n/a
+batches 98100 hits 5564730638 s 6319.2 mem n/a
+batches 99000 hits 5566438362 s 6324.31 mem n/a
+batches 99900 hits 5568020617 s 6329.34 mem n/a
+batches 100800 hits 5569470041 s 6334.31 mem n/a
+batches 101700 hits 5570863030 s 6339.04 mem n/a
+batches 102600 hits 5572128749 s 6343.13 mem n/a
+batches 103500 hits 5573380911 s 6347.32 mem n/a
+batches 104400 hits 5574548135 s 6351.24 mem n/a
+batches 105300 hits 5575672627 s 6354.98 mem n/a
+batches 106200 hits 5576697110 s 6358.56 mem n/a
+batches 107100 hits 5577675817 s 6362.1 mem n/a
+batches 108000 hits 5578566819 s 6365.47 mem n/a
+batches 108900 hits 5579479476 s 6369.01 mem n/a
+batches 109800 hits 5580283795 s 6372.29 mem n/a
+batches 110700 hits 5581036179 s 6375.38 mem n/a
+batches 111600 hits 5581753022 s 6378.47 mem n/a
+batches 112500 hits 5582403634 s 6381.45 mem n/a
+batches 113400 hits 5583065178 s 6384.76 mem n/a
+batches 114300 hits 5583667096 s 6387.82 mem n/a
+batches 115200 hits 5584211850 s 6390.54 mem n/a
+batches 116100 hits 5584731102 s 6393.27 mem n/a
+batches 117000 hits 5585236116 s 6396.1 mem n/a
+batches 117900 hits 5585694828 s 6399.21 mem n/a
+batches 118800 hits 5586141611 s 6402.3 mem n/a
+batches 119700 hits 5586558002 s 6405.36 mem n/a
+batches 120600 hits 5586923936 s 6408.3 mem n/a
+batches 121500 hits 5587300350 s 6411.13 mem n/a
+batches 122400 hits 5587629462 s 6414.07 mem n/a
+batches 123300 hits 5587940340 s 6416.77 mem n/a
+batches 124200 hits 5588227009 s 6419.59 mem n/a
+batches 125100 hits 5588497216 s 6422.39 mem n/a
+batches 126000 hits 5588751002 s 6425.04 mem n/a
+batches 126900 hits 5588987433 s 6427.52 mem n/a
+batches 127800 hits 5589207880 s 6429.88 mem n/a
+batches 128700 hits 5589410183 s 6432.25 mem n/a
+batches 129600 hits 5589594916 s 6434.67 mem n/a
+batches 130500 hits 5589766246 s 6437.21 mem n/a
+batches 131400 hits 5589920075 s 6439.63 mem n/a
+batches 132300 hits 5590071332 s 6442.06 mem n/a
+batches 133200 hits 5590212111 s 6444.31 mem n/a
+batches 134100 hits 5590335444 s 6446.38 mem n/a
+batches 135000 hits 5590450758 s 6448.62 mem n/a
+batches 135900 hits 5590555716 s 6450.74 mem n/a
+batches 136800 hits 5590660793 s 6452.65 mem n/a
+batches 137700 hits 5590750262 s 6454.63 mem n/a
+batches 138600 hits 5590838126 s 6456.74 mem n/a
+batches 139500 hits 5590919589 s 6458.99 mem n/a
+batches 140400 hits 5590990917 s 6460.97 mem n/a
+batches 141300 hits 5591058068 s 6462.82 mem n/a
+batches 142200 hits 5591119838 s 6464.65 mem n/a
+batches 143100 hits 5591179575 s 6466.34 mem n/a
+batches 144000 hits 5591230173 s 6468.08 mem n/a
+batches 144900 hits 5591279574 s 6469.73 mem n/a
+batches 145800 hits 5591321006 s 6471.59 mem n/a
+batches 146700 hits 5591361364 s 6473.44 mem n/a
+batches 147600 hits 5591400378 s 6475.06 mem n/a
+batches 148500 hits 5591432977 s 6476.64 mem n/a
+batches 149400 hits 5591463566 s 6478.33 mem n/a
+batches 150300 hits 5591490360 s 6479.84 mem n/a
+batches 151200 hits 5591514732 s 6481.22 mem n/a
+batches 152100 hits 5591537437 s 6482.62 mem n/a
+batches 153000 hits 5591557466 s 6483.99 mem n/a
+batches 153900 hits 5591577704 s 6485.34 mem n/a
+batches 154800 hits 5591596241 s 6486.85 mem n/a
+batches 155700 hits 5591612247 s 6488.2 mem n/a
+batches 156600 hits 5591626382 s 6489.46 mem n/a
+batches 157500 hits 5591639671 s 6490.8 mem n/a
+batches 158400 hits 5591651029 s 6492.19 mem n/a
+batches 159300 hits 5591661369 s 6493.48 mem n/a
+batches 160200 hits 5591670584 s 6494.83 mem n/a
+batches 161100 hits 5591679362 s 6496.14 mem n/a
+batches 162000 hits 5591687015 s 6497.34 mem n/a
+batches 162900 hits 5591693952 s 6498.6 mem n/a
+batches 163800 hits 5591700025 s 6499.75 mem n/a
+batches 164700 hits 5591705233 s 6500.93 mem n/a
+batches 165600 hits 5591710324 s 6502.02 mem n/a
+batches 166500 hits 5591714893 s 6503.12 mem n/a
+batches 167400 hits 5591718847 s 6504.23 mem n/a
+batches 168300 hits 5591722381 s 6505.39 mem n/a
+batches 169200 hits 5591725616 s 6506.45 mem n/a
+batches 170100 hits 5591728459 s 6507.39 mem n/a
+batches 171000 hits 5591730952 s 6508.46 mem n/a
+batches 171900 hits 5591733021 s 6509.51 mem n/a
+batches 172800 hits 5591734821 s 6510.51 mem n/a
+batches 173700 hits 5591736480 s 6511.58 mem n/a
+batches 174600 hits 5591737874 s 6512.53 mem n/a
+batches 175500 hits 5591739130 s 6513.48 mem n/a
+batches 176400 hits 5591740166 s 6514.7 mem n/a
+batches 177300 hits 5591741158 s 6515.67 mem n/a
+batches 178200 hits 5591741974 s 6516.76 mem n/a
+batches 179100 hits 5591742687 s 6517.68 mem n/a
+batches 180000 hits 5591743290 s 6518.5 mem n/a
+batches 180900 hits 5591743864 s 6519.33 mem n/a
+batches 181800 hits 5591744317 s 6520.06 mem n/a
+batches 182700 hits 5591744691 s 6520.9 mem n/a
+batches 183600 hits 5591745032 s 6521.59 mem n/a
+batches 184500 hits 5591745311 s 6522.4 mem n/a
+batches 185400 hits 5591745533 s 6523.11 mem n/a
+batches 186300 hits 5591745715 s 6523.79 mem n/a
+batches 187200 hits 5591745900 s 6524.41 mem n/a
+batches 188100 hits 5591746074 s 6525.1 mem n/a
+batches 189000 hits 5591746207 s 6525.86 mem n/a
+batches 189900 hits 5591746294 s 6526.61 mem n/a
+batches 190800 hits 5591746363 s 6527.25 mem n/a
+batches 191700 hits 5591746440 s 6527.93 mem n/a
+batches 192600 hits 5591746498 s 6528.51 mem n/a
+batches 193500 hits 5591746544 s 6529.1 mem n/a
+batches 194400 hits 5591746579 s 6529.61 mem n/a
+batches 195300 hits 5591746611 s 6530.17 mem n/a
+batches 196200 hits 5591746637 s 6530.81 mem n/a
+batches 197100 hits 5591746656 s 6531.43 mem n/a
+batches 198000 hits 5591746681 s 6532.07 mem n/a
+batches 198900 hits 5591746695 s 6532.55 mem n/a
+batches 199800 hits 5591746704 s 6533.11 mem n/a
+batches 200700 hits 5591746715 s 6533.54 mem n/a
+batches 201600 hits 5591746724 s 6534.04 mem n/a
+batches 202500 hits 5591746728 s 6534.52 mem n/a
+batches 203400 hits 5591746732 s 6535.0 mem n/a
+batches 204300 hits 5591746737 s 6535.4 mem n/a
+batches 205200 hits 5591746738 s 6535.78 mem n/a
+batches 206100 hits 5591746739 s 6536.19 mem n/a
+batches 207000 hits 5591746739 s 6536.57 mem n/a
+batches 207900 hits 5591746739 s 6536.9 mem n/a
+batches 208800 hits 5591746739 s 6537.24 mem n/a
+batches 209700 hits 5591746739 s 6537.54 mem n/a
+batches 210600 hits 5591746740 s 6537.86 mem n/a
+batches 211500 hits 5591746740 s 6538.31 mem n/a
+batches 212400 hits 5591746740 s 6538.69 mem n/a
+batches 213300 hits 5591746740 s 6538.94 mem n/a
+batches 214200 hits 5591746741 s 6539.23 mem n/a
+batches 215100 hits 5591746741 s 6539.58 mem n/a
+batches 216000 hits 5591746741 s 6539.79 mem n/a
+batches 216900 hits 5591746741 s 6540.08 mem n/a
+batches 217800 hits 5591746741 s 6540.32 mem n/a
+batches 218700 hits 5591746741 s 6540.6 mem n/a
+batches 219600 hits 5591746741 s 6540.78 mem n/a
+batches 220500 hits 5591746741 s 6540.89 mem n/a
+batches 221400 hits 5591746741 s 6541.05 mem n/a
+batches 222300 hits 5591746741 s 6541.22 mem n/a
+batches 223200 hits 5591746741 s 6541.31 mem n/a
+batches 224100 hits 5591746741 s 6541.44 mem n/a
+batches 225000 hits 5591746741 s 6541.51 mem n/a
+second-card bases 225045 trials 243381841472 hits 5591746741 hash e2ff7a9cfb6e49feda3381830e1bc686517ddb4febd48508f2f3f54cfcee2e12
+quick four-root comparisons 2987055796 survivors 1096339
+diagonal rows 1096339 before refund 1096338 polar 81125 elapsed 6750.324967622757
+auditor short sizes (1048576, 20) (36312, 702) memory n/a
+auditor five 2325058 552 n/a
+short and five [1.63921497e-07 5.08104751e-05 2.04358330e-04] [0.00000000e+00 2.54053462e-05 3.63684458e-04]
+worst residual 61548782161306128 68256975695928163/122574495415831200 0.5568611599368035 minimum slack 1685883454554941/8820000000000000000000 bad 0 sec 6788.408217668533
+PASS second enumeration cert 27843069/50000000 0.55686138
+PASS all polar projections 81125 abd33006eb40de298aafad926fd7877bdc6f40c51fa5fed571e059997a78aee1 883b98113a9fbaa375f9da932ac87d67f24105e50eed36490d12af395ceedd93
+conditional on all-host comparison cert 27843069/50000000 slopes 384201421911/500000000000 1182347555311/1000000000000
+decrement 424219412139/4138216443588500000000 1.0251262057504499e-10 upper 2304412919091164849991/4138216443588500000000 decimal up 0.55686137989749
+PASS captured terminal graphs full 81125 3cb3fd6b1c54cba0608238b66cb650c171a19534f178eff0c3bc09b6d69c1340 abd33006eb40de298aafad926fd7877bdc6f40c51fa5fed571e059997a78aee1 883b98113a9fbaa375f9da932ac87d67f24105e50eed36490d12af395ceedd93

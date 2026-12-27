@@ -1,0 +1,668 @@
+\section{From a seven-vertex score to an eight-vertex comparison}\label{sec:base}
+
+We assign a number \(S(J)\) to each tetrahedron-free \(3\)-graph \(J\)
+on eight positions. We first obtain a lower bound on its expectation by
+conditioning on some of the positions. We then bound \(S(J)\) from
+above for each \(J\). These two bounds will imply that \(p\le B\)
+whenever \(p>L\). To improve this estimate, we retain a lower bound
+on \(B-S(J)\) in~\eqref{eq:branches} and use the conditional
+squares once more in~\eqref{eq:base}.
+
+Write \(h,s,J\) for graphs on six, seven and eight positions, respectively.
+All averages denoted by \(\operatorname{av}\) on a fixed graph are uniform over distinct positions,
+including all orders of ordered roots. The type of an ordered set of roots is the \(3\)-graph induced by
+them in the specified order. A flag consists of this graph together
+with the additional positions and all induced triples. A term restricted
+to a root type
+is zero off that type. In taking expectations we sample the positions
+independently from the maximizing weights on \(G\). Conditioning on roots
+always fixes their actual values, which may coincide. Two flags using
+disjoint sets of additional positions are then conditionally independent.
+
+We give the conventions for reading the coefficient tables, so that
+the normalization of each expression can be checked directly.
+Masks record triples in lexicographic order from the least significant bit.
+An attachment records the pairs of roots forming an edge with an extra
+point, with the same bit convention. We use minimum masks for five-
+and six-position types. The seven-position list may retain several
+labelings of a class. Unless specified otherwise, a flag lists the ordered roots first,
+minimizes over permutations of its other positions and uses the rank of
+the resulting mask among legal minima for that root mask, starting at zero. Put
+\[
+ N=14\,000\,000,\qquad D=5040N^2,\qquad Y_0=1000N,\qquad P=10^{12}.
+\]
+
+\subsection{The initial score}
+
+We give the numerator \(\sigma(s)\) reconstructed by
+\texttt{seven15.py} from \texttt{gram7.json}. A Gram factor assigns a column to each flag. Throughout this section,
+the inner product of two columns is taken with the roots in the same
+order on the two sides. For any such vector \(v(R,X)\) with roots \(R\),
+and equally sized disjoint sets \(X,Y\) outside \(R\),
+\[
+ \mathbb E[\langle v(R,X),v(R,Y)\rangle\mid R]
+       =\|\mathbb E[v(R,X)\mid R]\|^2.
+\]
+All uses of positive semidefiniteness below follow directly from the
+given factors.
+
+\paragraph{Six-position terms.}
+For each card \(h\) add \(36N^2|E(h)|\). The sum divided by \(D\)
+has expectation \(p\). Indeed, there are seven cards, each with \(\binom63=20\)
+possible edges, and \(7\cdot20\cdot36N^2=D\). On the 720 orders of \(h\) define
+\[
+ q_0=e_{012}(e_{345}-e_{034}),\qquad
+ q_i=\mathbf 1_{\{\operatorname{mask}(0123)=b_i'\}}
+            (e_{045}-e_{145}),\quad (b_1',b_2')=(4,7).
+\]
+By \eqref{eq:stationarity} the two products in \(q_0\) both have
+expectation \(p^2\). Conditioning on the first four positions gives
+zero mean for \(q_1,q_2\) as well. Add \(3\,\texttt{tau}\sum q_0\),
+where the sum is over the orders. For each \texttt{six\_rows} record
+multiply \texttt{weight} by \texttt{factor} and by \(N\). Multiply this
+in turn by the sum over the orders of either the specified signed
+\(q_i\) or the inner product of the two flag columns divided by the
+square of \texttt{scale}. In a Gram record the key specifies the
+root count \(r\), flag size \(n\) and ordered root mask, with
+\(2n=r+6\). The two consecutive groups of \(n-r\) positions after
+the roots give the flags. The four Gram multipliers are nonnegative.
+Add the ceiling of the sum of the records for this card.
+
+\paragraph{Three families of squares.}
+For \(r=1,3,5\) put \(k=(7-r)/2\) and split the positions outside
+\(R\) into unordered sides \(X,Y\) of size \(k\). Let \(f_r\) be the
+integer column of \texttt{psd} and set \(v_r=f_r/N\). The blocks
+and column conventions are as follows.
+\begin{itemize}
+\item Block 9 uses the number of edges through the single root plus
+four times the edge indicator of the three outside positions.
+\item Blocks 10 and 11 use the two ordered triple masks \(0,1\).
+Append zeros to obtain 117 coordinates in both cases.
+\item Blocks 12 through 34 use the 23 five-root representatives in
+increasing order. Only orders attaining the representative contribute.
+Columns follow increasing legal ten-bit attachments, with value zero
+for illegal attachments.
+\end{itemize}
+Add \(D\operatorname{av}\langle v_r(R,X),v_r(R,Y)\rangle\) for each
+\(r\). There are \(70,105,21\) choices before ordering the roots,
+so the respective multipliers of the integer inner products summed
+over all orders are \(72,8,2\). With \(g_r=\mathbb E[v_r(R,X)\mid R]\),
+these terms contribute \(\sum_r\mathbb E\|g_r\|^2\) in expectation
+after division by \(D\).
+
+\paragraph{Five-root degrees.}
+For each five-set \(I\) of type \(i\), write \(y,z\) for its complement
+and \(m=\sum_{v\in I} e_{vyz}\). Use the nonnegative integers
+\(a_i,b_i\) from \texttt{lower}, \texttt{upper}. Add
+\[
+ 48N\sum_{v\in I} d_{I,v}(5e_{vyz}-m)
+       +\left\lceil 48N\{a_i(m-5L)+b_i(5H-m)\}\right\rceil ,
+\]
+where \(d_{I,v}\) is \texttt{degree} at the least mask with \(v\)
+first. Each \(e_{vyz}\) has conditional mean \(p\). The first sum has mean zero conditional on \(I\). Since
+\(21\cdot48\cdot5N/D=1/N\), the 21 choices together contribute at least \((p-L)\bar a+(H-p)\bar b\) after
+normalization, where \(\bar a=\mathbb E a_i/N\) and
+\(\bar b=\mathbb E b_i/N\).
+
+\paragraph{Four-root variations.}
+For a root mask \(u\) and attachment \(a\), minimize \(u+16a\)
+and \(64u+a\) separately over simultaneous relabelings. The first
+minimum is the orbit index \(j\) for \texttt{orbits}, with coefficient
+\(o_j\ge0\). The second selects the column \(f\) of
+\texttt{four\_factors} within the block of given root edge count, in
+increasing order of distinct minima over all attachments.
+For outside positions \(x,y,z\) put \(e_*=e_{xyz}\). For each of the
+35 root sets add
+\[
+ 144N(H-e_*)\,o_{j_x}\mathbf 1_{\{j_x=j_y=j_z\}}
+ +\left\lceil48(H-e_*)\!\!\sum_{\{i,l\}\subset\{x,y,z\}}
+                       \langle f_i,f_l\rangle\right\rceil .
+\]
+The first summand is integral. Apply \eqref{eq:cubic} to each orbit
+indicator and \eqref{eq:hessian} to each coordinate of \(f/N\).
+The normalized expectation is at least \((H-p)(c_o+c_f)\), where
+\[
+ c_o=\mathbb E\sum_j (o_j/N)\Pr(j_x=j\mid R)^3,\qquad
+ c_f=\mathbb E\|\mathbb E[f_x/N\mid R]\|^2.
+\]
+Combining the four parts gives
+\[
+ \mathbb E[\sigma(s)/D]\ge
+ p+\sum_r\mathbb E\|g_r\|^2+(p-L)\bar a+(H-p)c,\qquad
+ c=\bar b+c_o+c_f .
+\]
+This holds for either sign of \(H-p\). The maxima of \(b_i,o_j\)
+and \(\|f\|^2\) checked by \texttt{prior15.py} imply
+\[
+ 0\le c\le (11+56\,000)/N+283\,619\,281/N^2<0.0041 .
+\]
+
+\subsection{Adding a common position}
+
+On \(J\), choose the ordered roots \(R\), an auxiliary position \(b\),
+and two sides \(X,Y\) of size \(k\). Abbreviate \(v_r(R,X)\) to \(v_X\).
+A predictor \(m_X\) uses \(R\) and the unordered set \(\{b\}\cup X\).
+For \(r=1,3\) it is \(8y_X/Y_0\). The arrays \texttt{y1} and
+\texttt{y} of \texttt{cert\_aux.npz} give the integer vectors for a
+marked five-position graph and a six-position graph with an ordered
+triple, respectively. Unlisted entries are zero. The check in
+\texttt{stand.py} ensures consistency under automorphisms.
+
+For \(r=5\), the predictor uses a whole seven-position card.
+The field \texttt{seven} of \texttt{cert.json} lists the cards with a
+predictor. For each such card, \texttt{blocks} assigns nonnegative
+integer weights to 21-bit attachments of a hypothetical extra point.
+Expand each attachment by all card automorphisms, with multiplicity,
+then restrict to the ten pairs of \(R\) in the chosen order. If \(w_a\)
+is the resulting weight of attachment \(a\), then
+\[
+ m_X=\frac8P\sum_a w_a v_5(R,a),\qquad \sum_a w_a\le P .
+\]
+This expansion makes the choice of isomorphism to the stored card
+immaterial. On the other cards \(m_X=0\).
+
+For \(r=3\) there is also a translation
+\(\xi_X=\Xi_X/R_0\) from \texttt{cert\_four.npz}. The integer matrix
+has \(242\,431\) rows of length 117 indexed by the flag with ordered
+roots \((R,b)\) and two unordered outside positions. These rows
+are ranked jointly across the root masks. The file supplies
+the scale \(R_0\). Put \(\xi_X=0\) for the other two root counts.
+Define
+\[
+ U_X=v_X-m_X+\xi_X,\qquad
+ \mu_r=\mathbb E[U_X\mid R,b].
+\]
+With \(x,y\) the complement of a six-set \(T\) in the last sum, set
+\begin{align*}
+ S(J)={}&\langle \sigma/D\rangle_J
+       +\sum_{r=1,3,5}\operatorname{av}
+         \bigl(\langle U_X,U_Y\rangle-\langle v_X,v_Y\rangle\bigr)\\
+       &+\frac1{28P}\sum_{|T|=6}\sum_{i\in T} A_i(T)(e_{ixy}-B).
+\end{align*}
+Given \(R,b\), the two sides remain independent and
+\(\mathbb E[v_X\mid R,b]=g_r\). Thus the negative inner products
+cancel the original squares in expectation. The last sum has mean
+\((p-B)(\omega-1)\) by \eqref{eq:stationarity}. Consequently
+\begin{equation}\label{eq:base-expectation}
+ \mathbb E S(J)\ge B+(p-B)\omega+(p-L)\bar a+(H-p)c
+                     +\sum_r\mathbb E\|\mu_r\|^2 .
+\end{equation}
+
+\subsection{Two bounds on each eight-position graph}
+
+In expanding \(S(J)\), the product of the two predictors is the term
+that we would like to evaluate on cards. The diagonal bound replaces \(\langle m_X,m_Y\rangle\) in the
+expansion of \(S\) by \((\|m_X\|^2+\|m_Y\|^2)/2\), keeping all
+translation terms separate. It increases \(S\) by
+\(\sum_r\Delta_r\), where
+\(\Delta_r=\operatorname{av}\|m_X-m_Y\|^2/2\).
+Call a graph class I if one of the diagonal upper bounds in the
+enumeration below proves the comparison with \(B\). We put all other graphs in class II and use their mixed products.
+We now show how to bound the loss \(\Delta_r\) from below by comparing
+predictors on a single card.
+
+\begin{lemma}\label{lem:base-swap}
+Let \(k\ge2\), let \(|\Omega|=2k+1\), and assign a real vector
+\(m_U\) to each \(k\)-subset \(U\) of \(\Omega\). Write \(D_i\) for
+the mean of \(\|m_U-m_V\|^2\) over all pairs with
+\(|U\setminus V|=i\). Then
+\[
+ \frac{D_k}{2}\ge\frac{D_1}{4}.
+\]
+The constant \(\frac14\) is best possible for every \(k\). Equality
+holds if and only if each coordinate of \(m\) is a linear combination
+of the functions \(\mathbf1_{\{A\subseteq U\}}\) with \(|A|=2\)
+and has the same average over the sets containing \(x\) for each
+\(x\in\Omega\).
+\end{lemma}
+
+\begin{proof}
+On the \(k\)-subsets of \(\Omega\), let \(P_0\) average over the sets
+disjoint from a given set and let \(Q_0\) average over the sets obtained
+by exchanging one element. Both operators are self-adjoint for the
+uniform measure. Starting at \(U\), choose a disjoint \(k\)-set \(V\).
+Its complement consists of \(U\) and one extra element. In a second
+such choice we return to \(U\) with probability \(1/(k+1)\), and
+otherwise make a uniform exchange. Thus
+\[
+ P_0^2=\frac{I+kQ_0}{k+1}.
+\]
+
+Put \(h_A(U)=\mathbf1_{\{A\subseteq U\}}\) and let \(M_j\) be the span
+of the functions \(h_A\) with \(|A|=j\). For \(|B'|=j-1\), summing
+\(h_A\) over the \(j\)-sets containing \(B'\) gives
+\((k-j+1)h_{B'}\). Hence \(M_0\subseteq\cdots\subseteq M_k\),
+where \(M_0\) consists of the constants and \(M_k\) is the whole space.
+A disjoint \(k\)-set containing \(A\) exists only if \(A\cap U=\varnothing\).
+In this case there are \(k+1-j\) choices. Inclusion-exclusion gives
+\[
+ P_0h_A=\frac{k+1-j}{k+1}\sum_{B'\subseteq A}(-1)^{|B'|}h_{B'}.
+\]
+Thus \(P_0\) preserves \(M_j\) and acts on \(M_j\cap M_{j-1}^{\perp}\)
+as multiplication by \(\lambda_j=(-1)^j(k+1-j)/(k+1)\).
+
+Let \(m_j\) be the projection of \(m\) onto this subspace, taken
+coordinatewise. Use the mean squared norm over all \(k\)-sets for
+\(\|m_j\|_2^2\). Expanding the squared distances gives
+\(D_k/2=\langle m,(I-P_0)m\rangle\) and
+\(D_1/2=\langle m,(I-Q_0)m\rangle\). Substituting the expression
+for \(P_0^2\), we obtain
+\[
+ \frac{D_k}{2}-\frac{D_1}{4}
+ =\sum_{j=1}^k
+ \frac{(1-\lambda_j)(k-1-(k+1)\lambda_j)}{2k}\,\|m_j\|_2^2.
+\]
+For \(j\ge1\), we have \(\lambda_j\le(k-1)/(k+1)\), with equality
+precisely for \(j=2\). Hence equality in the lemma means that \(m\)
+belongs coordinatewise to \(M_2\) and its nonconstant part is
+orthogonal to \(M_1\). Since \(M_1\) is spanned by the singleton
+indicators, this is the stated condition.
+
+For four distinct elements \(1,2,3,4\) take
+\[
+ m_U=(\mathbf1_{\{1\in U\}}-\mathbf1_{\{2\in U\}})
+     (\mathbf1_{\{3\in U\}}-\mathbf1_{\{4\in U\}}).
+\]
+This function belongs to \(M_2\). For any specified element we can
+interchange one of the two pairs while fixing the element. Thus the
+function is orthogonal to \(M_1\). It is nonconstant and \(D_1>0\),
+which proves sharpness.
+\end{proof}
+
+For \(r=1,3\), fix the ordered roots on \(J\). There are \(2k+1\)
+positions outside the roots. Index a predictor by the \(k\) positions
+it does not use. Thus \(m_X\), evaluated on \(R,\{b\}\cup X\), has
+index \(Y\), and \(m_Y\) has index \(X\). Averaging over the splits
+gives \(D_k/2\) for the loss at these roots. Two indices differing by
+one exchange have \(k-1\ge1\) unused positions in common. Deleting any
+one of these positions leaves both predictors on a single card.
+
+Define \(d(s)\) by adding
+\(\lfloor\|y_U-y_V\|^2/31\,250\rfloor\) with the following multiplicities.
+\begin{itemize}
+\item For three roots take two distinct six-position cards of \(s\)
+and the same ordered triple in their intersection. This gives
+\(21\cdot60=1260\) terms.
+\item For one root take a six-set of \(s\), a root in it, and an
+unordered pair of other positions to omit one at a time. Count each
+of these \(7\cdot6\cdot10=420\) terms three times.
+\end{itemize}
+Averaging over the cards of \(J\) gives a uniform exchange for each
+root count, since permutations of the positions act transitively on
+these choices. For each count we have \(1260\) terms with multiplicity.
+The floor can only decrease their sum. As \(m=8y/Y_0\) and
+\(8D\cdot31\,250=1260Y_0^2\), the factor of the mean squared distance
+between the integer vectors in \(2d/D\) is at most
+\(2\cdot1260/(31\,250D)=16/Y_0^2\). This is precisely the factor
+in \(D_1/4\) for the predictors. Lemma~\ref{lem:base-swap} therefore
+gives \(\Delta_1+\Delta_3\ge\langle 2d/D\rangle_J\).
+For \(r=5\) we use only \(\Delta_5\ge0\).
+
+In class II, write the upper comparison after moving the term in
+\(B\) to the right as \(n_J\le B w_J\) in common units \(d_0=8D\).
+Thus \((n_J-Bw_J)/d_0\) bounds \(S(J)-B\) from above. Set
+\(z(J)=\lfloor D(Bw_J-n_J)/d_0\rfloor\).
+The enumeration verifies \(z\ge0\), giving the two alternatives
+\begin{equation}\label{eq:branches}
+ B-S(J)\ \ge\
+ \begin{cases}
+   \langle 2d/D\rangle_J &\text{in class I},\\
+   z(J)/D &\text{in class II}.
+ \end{cases}
+\end{equation}
+For class II the row includes the actual labeling used for rounding.
+Only one bound is used for each graph.
+
+\subsection{Integer comparison and exhaustive coverage}
+
+We detail the finite check behind \eqref{eq:branches}. Put
+\(F=1\,050\,000\,000\,000\), \(Q=F/21\), \(I_0=10^9\).
+Here \(D=940800F\). In the diagonal expansion, averaging over
+oriented sides combines the two linear terms into
+\(-2\langle m_X,v_Y\rangle\). The position \(b\) is immaterial
+within \(\{b\}\cup X\) for these terms.
+
+\paragraph{One and three roots.}
+For a predictor \(8y/Y_0\) and opposite column \(f/N\), an upper
+numerator in units \(F\) for the diagonal and linear terms together is
+\[
+ 64\left\lceil\frac{3\|y\|^2}{560\,000\,000}\right\rceil
+       -8\left\lfloor\frac{3\langle y,f\rangle}{280\,000}\right\rfloor .
+\]
+For three roots take the ceiling of the mean over the six orders.
+Let \(b_1,b_3\) sum these entries over the \(280\) marked five-sets
+and \(560\) six-sets with a chosen triple, respectively. For class II
+the cross numerator before the factor 64 is bounded above by
+\[
+ \left\lceil\frac{3\langle y,y'\rangle}{560\,000\,000}\right\rceil ,
+ \qquad
+ \left\lceil\frac{\sum_{\tau\in S_3}\langle y_\tau,y'_\tau\rangle}
+                         {1\,120\,000\,000}\right\rceil ,
+\]
+respectively, with the same physical root order on both sides.
+There are \(560\) and \(840\) unordered splits including the choice
+of \(b\).
+
+\paragraph{Five roots.}
+In coordinates taking the roots to their representative \(\eta\),
+write \(f_a=f_5(\eta,a)\). Among the 120 orders only those taking the
+roots to \(\eta\) contribute. Put
+\[
+ q(a,l)=\frac1{120N^2}\sum_{\tau\in\operatorname{Aut}(\eta)}
+                  \langle f_{\tau a},f_{\tau l}\rangle .
+\]
+For each attachment \(l\) define
+\[
+ \ell_l=\left\lfloor\frac1P\sum_a w_a\lfloor Qq(a,l)\rfloor\right\rfloor,
+ \qquad n'=1+\left\lfloor\frac1P\sum_a w_a(\ell_a+2)\right\rfloor .
+\]
+The two floors lose at most two units since \(\sum w_a\le P\). Thus \(\ell_l\)
+and \(\ell_l+2\) bracket \(Q\sum_a w_a q(a,l)/P\), and \(n'\) bounds
+the corresponding self-product from above. Sum \(64n'-16\ell_l\)
+for the actual opposite attachment over 21 choices on each of eight
+cards to get \(b_5\), using zero for unlisted cards. For a cross
+product, the second predictor supplies weights \(w_l'\) in the same
+physical coordinates. Use \(\lceil\sum_l w_l'(\ell_l+2)/P\rceil\)
+before the factor 64. If either card lacks a predictor, use zero for
+the cross entry. There are \(168\) unordered splits.
+
+\paragraph{Translation and comparison.}
+Concatenate the 24 orders of each four-root flag \(i\). For an order
+\((r_1,r_2,r_3,b)\), the block \(f_i\) is the three-root column on
+\((r_1,r_2,r_3)\) and the two outside positions, omitting \(b\).
+The block \(y_i\) uses all six positions, and \(\Xi_i\) treats \(b\)
+as the fourth root. Put
+\[
+ U_i^*=1000f_i-8y_i+\frac{Y_0}{2R_0}\Xi_i,\qquad
+ c_{ij}=\left\lceil\frac{I_0(\Xi_i\cdot U_j^*+U_i^*\cdot\Xi_j)}
+                              {24R_0Y_0}\right\rceil .
+\]
+The coordinates for \(i,j\) are aligned by the common roots in the
+host. For compressed storage \texttt{auditord15.py} selects the
+appropriate root mask among \(0,8,12,14\), then takes the largest
+mask over the orders giving that root mask and both outside orders.
+The two half translations give exactly one copy of
+\(\langle \xi_X,\xi_Y\rangle\). Thus \(c_{ij}/I_0\) bounds the
+translation part averaged over the orders. There are \(210\) splits.
+For the long dot products \texttt{auditord15.py} uses balanced
+base-\(2^{20}\) digits. Even digit sums bounded by \(2^{20}\) give
+absolute partial sums at most \(2808\cdot2^{40}<2^{53}\) in binary64.
+For the maximum squared row norms \(M_\Xi,M_U\), the check
+\(4M_\Xi M_U<2^{126}\) bounds the absolute two-way product strictly below
+\(2^{63}\), so reassembly modulo \(2^{64}\) is exact.
+
+Write \(x_0,y_0\) for the sums of \(A_i(T)e_{ixy}\) and \(A_i(T)\)
+over \(T,i\) in \(S\). The comparison is
+\[
+ \frac{\sum_{s\in\partial J}\sigma(s)}{8D}
+ +\frac{2b_1+b_3+70b_5}{560F}
+ +\frac{\sum c_{ij}}{210I_0}
+ -\frac{\Delta}{3360F}+\frac{x_0}{28P}
+ \ \le\ B\left(1+\frac{y_0}{28P}\right).
+\]
+In class I take \(\Delta=0\). In class II, for each root count
+separately, compare the rounded self-product average with the rounded
+cross average. Both dominate the true cross average. Subtract the
+positive part of their difference, leaving any extra rounding of the
+linear terms intact. Explicitly let \(a_1,a_3\) sum
+\(\lceil 3\|y\|^2/560\,000\,000\rceil\) over \(280\) and
+\(560\cdot6\) terms, respectively, and let \(a_5\) sum \(n'\)
+over \(8\cdot21\) terms, using zero for missing predictors.
+Let \(r_1,r_3,r_5\) sum the corresponding rounded cross entries
+before the factor 64. In units of \(3360F\) the reduction is
+\[
+ \Delta=64\big[(12a_1-6r_1)_+ +(a_3-4r_3)_+
+                          +420(a_5-r_5)_+\big],
+ \qquad x_+=\max(x,0).
+\]
+In particular this retains the final upward rounding of the mean
+over the six orders in \(b_3\).
+
+\paragraph{Coverage by cards.}
+On six positions the \(477\,965\) legal masks form \(964\) classes.
+For each representative a 15-bit attachment is legal exactly when
+no triangle in it is an edge of the representative. The table built
+by \texttt{atlas.py} from all six-position cards of \texttt{masks.npz}
+and all maps to representatives has entries precisely at the \(13\,051\,375\)
+legal extensions. This checks coverage of the seven-position list,
+whose \(1\,313\,370\) rows represent \(1\,295\,600\) classes.
+The score and sorting bound agree on duplicate representatives.
+
+To bound the diagonal comparison by a sum of card values, the
+enumerator constructs integers \(u_s\) such that a violation forces
+\(\sum_{s\in\partial J} u_s>\lfloor8FB\rfloor\). It includes the
+initial score, moves \(By_0/(28P)\) to the left, and rounds upper
+bounds upwards on the \(F\) grid. The bounds use the following
+relaxations of a common extension of a card.
+\begin{itemize}
+\item For one root maximize over opposite columns and zero, then
+average over marked five-sets in a six-set. For three roots fix a
+six-set and a root triple. The two outside positions have attachments
+\(a,b'\) to that triple. For fixed bits of edges using both positions,
+the entry \(g(a,b')\) is symmetric. The verifier checks potentials
+\(v(a)+v(b')\ge2g(a,b')\). Starting from row maxima, three simultaneous
+updates \(v(a)\gets(v(a)+\max_{b'}(2g(a,b')-v(b')))/2\)
+commute with root relabeling. Each of the two cards containing the
+six-set sees one attachment and receives the corresponding potential.
+The 20 triples and the degree term share one six-bit mask of edges
+using both positions. Maximize their sum over the 64 masks on each
+card. Averaging the two cards and then the six-sets preserves the bound.
+\item For five roots fix the 14 bits of the missing attachment on pairs at
+cyclic distance 1 or 3 in the stored seven-position order.
+Minimize the linear value \(\ell_l\) for each five-set separately over
+compatible remaining bits, sum, then minimize over the fixed bits.
+This relaxes compatibility and the coefficient of the sum is negative.
+\item For each pair of four-root flags there are four ways to delete
+an outside position. Each leaves one full flag and one visible
+attachment on the other side. Assign potentials \(f_1,\ldots,f_4\)
+to these data. Deletion \(l\) receives
+\(f_l+\lceil(4c_{ij}-\sum f_k)/4\rceil\), so the sum is at least
+\(4c_{ij}\). In \texttt{balance16.py} the initial counts are summed
+over stabilizers of the flags and each update ranges over all relative
+permutations. The potentials thus remain invariant under the stabilizers,
+including when several labelings give the chosen representative.
+
+For fixed visible data and missing attachment, maximize the allocation
+over compatible opposite flags. On one card, the three splits for a
+four-set \(R\) share that missing six-bit attachment \(q\). Let
+\(A_R(q)\) bound their sum. For each triple \(T\subset R\), the four
+sets containing \(T\) agree on \(q|_T\). One may therefore add to
+\(A_R(q)\) the ceiling of the mean of four potentials on this restriction
+minus the potential for \(R\), since the total change is nonnegative.
+After each such update sum the 35 separate maxima, retaining the least
+of these bounds for the same allocation. The normalization follows
+from \(8\cdot105=4\cdot210\).
+\end{itemize}
+
+\paragraph{The two highest cards.}
+Order cards by decreasing \(u_s\), breaking ties consistently. Choose
+a highest card and the highest of the other seven. Their values must
+satisfy \(u_1+7u_2>\lfloor8FB\rfloor\) for a violation. For each
+possible intersection, the second card is a legal 15-bit extension of
+the common six-set. If the two deleted positions are \(x,y\), every undecided triple
+contains both \(x\) and \(y\). Its third position lies in the common
+six-set. This leaves exactly six bits and hence at most \(64\) completions. A rank conflict, an illegal card or an insufficient partial sum
+with all unseen cards valued at \(u_2\) permits rejection. Every
+tetrahedron would occur on a card. The remaining diagonal tests restore
+the actual short flags, degree terms, five-root attachments and
+translations, with upward bounds at each stage. This gives \(81\,125\)
+rows for the cross comparison in \texttt{verify.py}, all with
+\(z\ge0\). The separate list of \(80\,947\) rows is a replay check
+in \texttt{branch16.py}.
+These are counts of labeled records. They are not added together.
+For every graph not settled by the diagonal bound, its two highest
+cards occur in the first enumeration, and no rejection rule discards
+the corresponding completion. If several records represent the same
+graph, we may use the comparison for any one of them with its own
+labeling.
+
+In particular \(S\le B\) everywhere. For \(p>L\),
+\eqref{eq:base-expectation} yields
+\[
+ 0\ge(p-B)(\omega-c)+(p-L)\bar a+(H-B)c .
+\]
+Since \(\omega\ge0.768402843822\) and \(0\le c<0.0041\), it follows
+that \(p\le B\). From now on \(H-p>0\), so we can keep \(\bar b\)
+alone in place of \(c\) in \eqref{eq:base-expectation}.
+
+\subsection{Testing the remaining squares}
+
+For any vector \(T\) measurable with respect to the enlarged roots
+\((R,b)\), completion of the square gives
+\[
+ \mathbb E\|\mu_r\|^2-\mathbb E(2\langle U_X,T\rangle-\|T\|^2)
+          =\mathbb E\|\mu_r-T\|^2\ge0 .
+\]
+Use the following tests from \texttt{cert\_spread.json}. Their
+normalizations refer to all choices of the indicated roles.
+
+For three roots \(T_3\) is the row of \texttt{test} indexed by the
+four-bit mask of \((R,b)\), divided by \(10^{11}\). There are 15
+possible masks. On the 360 choices of four ordered positions in \(h\)
+set
+\[
+ J_3(h)=\operatorname{av}\bigl(2\langle U_X,T_3\rangle-\|T_3\|^2\bigr),
+ \qquad U_X=(1000f_3-8y_X)/Y_0+\xi_X .
+\]
+The full translation occurs here. The half translation used in
+\(U_i^*\) was solely for expanding the cross product.
+
+For one root use positions \(0,1\) as root and auxiliary position,
+and \(X=\{2,3,4\}\). Put \(T_i'=T_1(e_{01i})\), where \(T_1\)
+uses the two rows of \texttt{first} divided by \(10^{11}\). Set
+\[
+ J_1(h)=\operatorname{av}_{720}
+       (2\langle U_X,T_5'\rangle-\langle T_4',T_5'\rangle).
+\]
+Given positions \(0,1\), the last position is independent of \(U_X,T_4'\)
+and \(T_4',T_5'\) have the same distribution. Thus the expectation is
+the test with \(T=\mathbb E[T_5'\mid 0,1]\).
+
+For five roots \(T_5\) is the row of \texttt{five} divided by \(P\)
+when the ordered mask is its representative, and zero otherwise.
+It ignores the auxiliary position. Accordingly the test separates as
+\[
+ J_5(h)=\operatorname{av}(2\langle v_5,T_5\rangle-\|T_5\|^2),
+ \qquad K_5(s)=2\operatorname{av}\langle m_X,T_5\rangle .
+\]
+The first average uses \(6\cdot120\) orders. The second uses all
+\(21\cdot120\) ordered five-root choices on \(s\), since interchanging
+the two other positions leaves the predictor fixed. In particular
+\(K_5=0\) on unlisted cards. In computing \(K_5\) one may multiply
+by \(|\operatorname{Aut}(s)|\) instead of expanding each attachment
+only after summing over all five-root choices, since an automorphism
+permutes those choices. We have proved
+\begin{align*}
+ \mathcal R &=(p-L)\bar a+(H-p)\bar b+
+                  \mathbb E(J_1+J_3+J_5-K_5),\\
+ \mathbb E S(J)&\ge B+(p-B)\omega+\mathcal R .
+\end{align*}
+
+\subsection{An affine comparison on seven positions}
+
+We describe the remaining fields of \texttt{cert\_spread.json}.
+Let \(a(h),b(h)\) average \(a_i,b_i\) over the six cards of \(h\).
+For a four-set \(R\) in \(h\) with marked \(v\), let \(m\) count
+its edges, \(l\) indicate the edge \(R\setminus\{v\}\), and \(x,y\)
+be the other positions of \(h\). The first seven entries of \(g(h,t)\)
+are the averages of
+\(\mathbf 1_{\{2m+l=j\}}(e_{vxy}-t)\) for \(j=0,2,3,4,5,6,7\)
+over the 60 choices. The eighth is the difference between the
+mean products of edge indicators on ordered pairs of disjoint triples
+and on ordered pairs meeting once, with denominators 20 and 180.
+Thus \(\mathbb E g(h,p)=0\).
+Let \(M(h)\) sum the five ordinary Gram averages in \texttt{positive},
+with column vectors divided by \(10^{13}\). Each block specifies the
+root count and mask, and splits the remaining positions equally.
+The mean over 720 orders has nonnegative expectation.
+Read \texttt{multipliers} and \texttt{marked} as exact rational
+numbers. With \(\gamma\) from \texttt{multipliers}, set
+\begin{align*}
+ Z(h,t)={}&\frac{(t-L)a(h)+(H-t)b(h)}{N}
+           +J_1(h)+J_3(h)+J_5(h)\\
+          &-(B-C)W_6(h)-\gamma\cdot g(h,t)-M(h).
+\end{align*}
+
+On \(s\), choose a five-set with a marked position \(v\), leaving
+\(x,y\) outside. Index its 63 possible marked types by the minimum
+root mask and then the least attainable position of the mark.
+Let \(A_j(s,t)\) be the average over all 105 choices of the indicator
+of type \(j\) times \(e_{vxy}-t\). These have mean zero at \(t=p\).
+With \(\nu_j\) from \texttt{marked} and nonnegative integers \(w_j\)
+from \texttt{groups}, define
+\[
+ V_0(s,t)=\langle Z(\cdot,t)\rangle_s-K_5(s)
+         -\sum_{j=1}^{63}\nu_j A_j(s,t)
+         -\frac{\sum_{j=1}^{44}w_jP_j(s)}{10^{16}D}.
+\]
+The first 26 integer columns \(P_j\) are the original seven-position
+Gram numerators split by root type, in block order. Each separately
+has nonnegative expectation. The other 18 follow \texttt{rank}
+in file order and use the following rules.
+
+\paragraph{Six additional Gram columns.}
+Use the same \(70,105,21\) unordered splits with root-invariant flags.
+Block 0 is for one root, blocks 1 and 2 for the two three-root masks
+in order, and blocks 3 to 25 for the five-root masks in increasing
+order. For one root use the same index. For three,
+minimize the five-position mask over permutations of the roots and
+of the two other positions separately. For five, minimize the
+attachment over all orders attaining the root representative.
+In the last two cases rank the distinct minima within type over all
+bit strings, retaining unused indices. For each specified factor
+\(V_*\) put \(K=V_*^\top V_*\). For each split add \(K_{ab}\),
+where \(a,b\) are the flag indices of its two sides,
+multiplying each block by
+\(\lfloor10^{17}/(196\max(1,\max_{a,b}|K_{ab}|))\rfloor\).
+Conditional independence again gives nonnegative expectation.
+
+\paragraph{Three four-root variations.}
+Sum over all four-sets and all orders attaining the prescribed
+representative \(2^j-1\) with \(j\) edges. For each integer row \(f\)
+of the record, evaluate \(f_x,f_y,f_z\) at the six-bit attachments
+of the remaining positions. Multiply \(55\,687-100\,000 e_{xyz}\)
+by \(f_xf_y+f_yf_z+f_zf_x\) for \texttt{hess4}, or by \(f_xf_yf_z\)
+for \texttt{cube4}, where the latter rows are nonnegative.
+Sum over rows. If \(m_*\) is the largest absolute entry in the
+pair or triple table after summing rows and root automorphisms,
+multiply by \(\lfloor10^{17}/(n\cdot55\,687\,m_*)\rfloor\), with
+\(n=105,35\), respectively. Since \(55\,687/100\,000\ge B\ge p\),
+\eqref{eq:hessian} and \eqref{eq:cubic} give the required signs.
+
+\paragraph{Nine link replacements.}
+For \texttt{link5} the field \texttt{t} is the zero-based rank among
+the 23 five-root masks. Use every five-set and every order attaining
+that mask. Classify each outside point by its ten-bit
+attachment via \texttt{labels} into groups \(0,1,2,3\).
+In the link of the specified root put all pairs \(01\) in, remove
+\(00,11,02,13\), and keep the other pairs unchanged. Every added
+pair has no common neighbor, so every triangle of the new link
+was present in the old link. Sum old minus new link indicators and
+multiply by \(\lfloor10^{17}/(21a_*)\rfloor\) for root automorphism
+group order \(a_*\). By \eqref{eq:link} the expectation of each
+column is at least \(-o(1)\) along a maximizing sequence with
+\(p\to\pi\).
+
+The program \texttt{rankreview16.py} first uses \(t=C,B\).
+It checks \(V_0(s,t)+d(s)/D\ge0\) on the seven-position rows,
+including \(13\,123\) additional rows with the five-root predictor,
+and checks \(\langle V_0(\cdot,t)\rangle_J+z(J)/D\ge0\) on the
+corresponding eight-position records. Where prescribed, a row with
+a predictor replaces the ordinary row. The final comparison uses the
+full \(2d(s)/D\) given by Lemma~\ref{lem:base-swap}. In particular,
+the endpoint data for \(V_0\) are stored separately from \(d\).
+
+The expectation argument holds on the larger range \(L<p\le B\).
+It applies to \(V=V_0\) and also to any replacement of the tests
+and nonnegative weights above, using the same tests in \(\mathcal R\).
+Indeed, deleting a uniform position preserves the law on all remaining
+positions. The contributions of \(g(h,p)\) and \(A_j(s,p)\) have mean zero.
+The terms \(M(h)\) and the Gram and variation columns have nonnegative
+means. Each of the nine link columns has mean at least \(-o(1)\) by
+Lemma~\ref{lem:replace}. Since their number and coefficients are fixed,
+we obtain \(\mathbb E V(s,p)\le\mathcal R-(B-C)\omega+o(1)\).
+Together with the lower bound on \(\mathbb E S(J)\) this gives
+\begin{equation}\label{eq:base}
+ \mathbb E\bigl[B-S(J)+\langle V(\cdot,p)\rangle_J\bigr]
+       \le (C-p)\omega+o(1).
+\end{equation}

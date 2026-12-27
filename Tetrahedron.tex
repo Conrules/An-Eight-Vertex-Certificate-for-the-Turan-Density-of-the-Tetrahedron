@@ -1,0 +1,348 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Extremal hypergraph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Eight-Vertex Certificate for the Tur\'an Density of the Tetrahedron}{An Eight-Vertex Certificate for the Turan Density of the Tetrahedron}
+\paperabstract{Tur\'an conjectured that the Tur\'an density of the complete $3$-uniform hypergraph on four vertices is $\frac59$. We prove that its Tur\'an density is at most $0.55685852447743$. Our proof is computer-assisted. We use a sharp inequality on pairs of disjoint sets to bound the loss in replacing an eight-vertex calculation by a seven-vertex calculation. We also give a bound on the number of edges that can be added to an ordered three-color construction in terms of the deletions through each pair.}{Tur\'an density, tetrahedron, flag algebra, Kneser graph, link}
+
+\section{Introduction}\label{sec:introduction}
+
+A \emph{$3$-graph} is a $3$-uniform hypergraph. The complete $3$-graph
+$K_4^{(3)}$ on four vertices is called a \emph{tetrahedron}. Let
+$\operatorname{ex}(n)$ be the maximum number of edges in a tetrahedron-free
+$3$-graph of order $n$. By averaging over all subgraphs induced by $n$
+vertices of an extremal $3$-graph of order $n+1$, we have
+$\operatorname{ex}(n+1)/\binom{n+1}{3}\le\operatorname{ex}(n)/\binom n3$
+for $n\ge3$. The limit of these ratios is the \emph{Tur\'an density}
+$\pi=\pi(K_4^{(3)})$ of the tetrahedron. The following is the asymptotic
+form of Tur\'an's problem~\cite{Turan,Erdos}.
+
+\begin{quote}
+\textbf{Conjecture (Tur\'an).} \textit{We have $\pi(K_4^{(3)})=\frac59$.}
+\end{quote}
+
+To see that $\pi\ge\frac59$, partition the vertex set as evenly as possible
+into $V_0,V_1,V_2$, with subscripts taken modulo three. Take all triples
+meeting each part and all triples with two vertices in $V_i$ and one in
+$V_{i+1}$. Among any four vertices, three in the same part give a nonedge.
+If the four vertices meet two parts twice each, only one of the two
+directions between the parts is allowed. If they meet all three parts,
+one of the triples containing both vertices of the repeated part is missing.
+Thus the $3$-graph is tetrahedron-free. The two kinds of edges have limiting
+densities $\frac29$ and $\frac13$, respectively.
+
+For a finite $3$-graph $G$ and a probability vector $w$ on $V(G)$, let
+$p(G,w)$ be the probability that three vertices chosen independently
+according to $w$ form an edge. Put $\lambda(G)=\max_w p(G,w)$.
+In this paper, we prove the following result.
+
+\begin{theorem}\label{thm:main}
+For every tetrahedron-free $3$-graph $G$, we have
+\[
+ \lambda(G)\le \pi(K_4^{(3)})\le
+ U:=\frac{55685852447743}{10^{14}}=0.55685852447743.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:finite}
+For every positive integer $n$, we have $\operatorname{ex}(n)\le
+\lfloor U n^3/6\rfloor$.
+\end{corollary}
+\begin{proof}
+Give each vertex of an extremal $3$-graph $G$ of order $n$ weight $1/n$.
+Each edge can be chosen in six orders. Hence $6\operatorname{ex}(n)/n^3
+\le\lambda(G)\le U$, as desired.
+\end{proof}
+
+Razborov's flag algebra method~\cite{Raz} allows one to bound a density
+by comparing the coefficients of finitely many small graphs. Jeong,
+Park, Im, Lee and Yang~\cite{Jeong} and Lidick\'y and Volec~\cite{LV}
+carried out such comparisons on seven vertices. We use the flag squares
+made available by Lidick\'y and Volec in the initial calculation.
+Degree conditions and variations of the vertex weights have also been
+used in~\cite{Jeong,Daley,TY}. Lu~\cite{Lu} used auxiliary roots and a
+spectral estimate for a comparison on nine vertices.
+Table~\ref{tab:context} lists some upper bounds, rounded up when necessary.
+
+\begin{table}[htb]
+\centering\small
+\caption{Upper bounds on $\pi(K_4^{(3)})$.}
+\label{tab:context}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Source & Upper bound\\
+\midrule
+Jeong, Park, Im, Lee and Yang~\cite{Jeong} & \(0.557789\)\\
+Lidick\'y and Volec~\cite[Table 2]{LV} & \(0.557522\)\\
+Daley~\cite{Daley} & \(0.557467\)\\
+Correia~\cite{Correia} & \(0.557305\)\\
+Kamieth~\cite{Kamieth} & \(0.557300606\)\\
+Tian and Yang~\cite{TY} & \(0.557248269\)\\
+Lu~\cite[Theorem 1.1]{Lu} & \(0.557073\)\\
+\midrule
+\textbf{Theorem~\ref{thm:main}} & \textbf{0.55685852447743}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Needspace{4\baselineskip}
+The difference between the bound of Lu~\cite{Lu} and $U$ is
+$0.00021447552257$. The gap between $U$ and $\frac59$ is
+$\frac{1172672029687}{9\cdot10^{14}}$.
+
+\subsection{The idea of the proof}
+
+The difficulty with an eight-vertex comparison is the number of
+$3$-graphs to be considered. We explain how to carry out most of the
+calculation on seven vertices. We call a graph obtained by deleting one
+vertex of a graph $J$ a \emph{card} of $J$. When vertices are sampled
+with replacement, deletion always refers to a position in the sample.
+
+After fixing some roots, we take two disjoint sets of additional
+positions and evaluate the same vector on both sets. The expected inner
+product is the squared norm of the conditional mean. We then add a
+common position and subtract from each vector a vector determined by
+its side and this position. The new square still has nonnegative
+expectation. The difficulty is that the inner product of the two
+subtracted vectors $x,y$ can depend on all eight positions. We use
+\[
+ \langle x,y\rangle
+ =\frac{\|x\|^2+\|y\|^2}{2}-\frac{\|x-y\|^2}{2}.
+\]
+The first term can be evaluated on cards. To retain part of the
+second term, we index a vector by the positions it does not use.
+The two index sets are disjoint. Lemma~\ref{lem:base-swap} bounds
+the mean squared distance for disjoint index sets in terms of the
+mean for sets differing by one exchange. The latter mean can again be
+evaluated on cards.
+
+For the graphs on which these bounds are insufficient, we compute
+the mixed products directly. To find all such graphs, it suffices
+to consider pairs of cards with a common six-vertex subgraph. Once
+the two cards are fixed, only six triples remain undecided.
+The choice of comparison depends on the graph, so the flag inequalities
+need not hold in expectation within either class separately. We obtain
+a single inequality valid for every graph before taking expectations.
+We then use the positive lower bounds in the finite comparisons to
+improve the value given directly by the certificate.
+
+Section~\ref{sec:weighted} gives the inequalities for weighted $3$-graphs.
+We prove the two comparisons in Section~\ref{sec:base} and deduce
+Theorem~\ref{thm:main} in Section~\ref{sec:final}.
+Section~\ref{sec:verification} describes the integer calculations.
+Appendix~\ref{link:appendix} concerns two local questions about
+ordered three-color constructions. The extra hypotheses in that
+appendix are used only there.
+
+\section{Weighted graphs and local inequalities}\label{sec:weighted}
+
+Write \(e(x,y,z)\) for the edge indicator, extended by zero to repeated
+vertices. For rational \(w\), replace vertex \(i\) by a class of size
+proportional to \(w_i\), taking all triples across the three classes of
+each edge. The blow-up is tetrahedron-free since any tetrahedron would
+have four distinct projections. As the sizes grow, its density tends
+to \(p(G,w)\). Continuity gives \(\lambda(G)\le\pi\). Conversely, on
+graphs attaining \(\operatorname{ex}(n)\) the uniform weights give
+\(6\operatorname{ex}(n)/n^3\to\pi\). Maximizing over weights therefore
+gives a sequence with \(p=\lambda(G)\to\pi\).
+
+In each graph we retain only the support of a maximizing vector \(w\).
+In what follows, \(p=p(G,w)=\lambda(G)\).
+Letters \(X,Y,Z\) here denote independent samples with this law. Use
+\(e_{ijk}\) for the indicator on three labeled positions. Distinct
+positions can take the same vertex value. The first derivative of
+\(p(G,w)\) with respect to \(w_i\) is three times the link density
+at \(i\). These derivatives agree on the support. Their weighted mean is \(3p\), so
+\begin{equation}\label{eq:stationarity}
+ \mathbb E_{Y,Z}\,e(i,Y,Z)=p\qquad (i\in\operatorname{supp}w).
+\end{equation}
+For real \(f\), vary the weights to
+\(w_i(1+t(f(i)-\mathbb E f))\). Both signs of sufficiently small \(t\)
+are feasible. Writing \(f_0=f-\mathbb E f\), we see that the coefficient of \(t^2\) is
+\(3\mathbb E[e(X,Y,Z)f_0(X)f_0(Y)]\). It is nonpositive by maximality.
+On expanding the product and applying \eqref{eq:stationarity}, we obtain
+\begin{equation}\label{eq:hessian}
+ \mathbb E[e(X,Y,Z)f(X)f(Y)]\le p(\mathbb E f)^2 .
+\end{equation}
+For \(f\ge0\) use weights proportional to \(w_if(i)\) to obtain
+\begin{equation}\label{eq:cubic}
+ \mathbb E[e(X,Y,Z)f(X)f(Y)f(Z)]\le p(\mathbb E f)^3 .
+\end{equation}
+The case \(\mathbb E f=0\) is immediate. The functions here may depend
+on any fixed realization of previously sampled roots.
+
+\subsection{Replacing a link}
+
+For a vertex $v$, its link consists of the pairs $\{x,y\}$ such that
+$e(v,x,y)=1$. The following lemma allows us to compare a link with a
+graph chosen after some roots have been fixed.
+
+\begin{lemma}\label{lem:replace}
+Let $R$ be a tuple of sampled roots of fixed length and let $v$ be a support
+vertex determined by $R$. Let $F$ be a symmetric loopless $\{0,1\}$-valued
+function on pairs, also determined by $R$. Suppose that no triangle of
+$F$ is an edge of $G$. If $X,Y$ are fresh independent samples, then,
+uniformly in the choice of $R,v$ and $F$,
+\begin{equation}\label{eq:link}
+ \mathbb E[e(v,X,Y)-F(X,Y)\mid R]\ge -O\bigl(\sqrt{\pi-p}\bigr)
+ \qquad\text{as }p\to\pi.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Adjoin a vertex with link $F$. A tetrahedron containing this vertex
+would give a triangle of $F$ which is an edge of $G$. Give the new
+vertex weight $\epsilon$ and multiply the old weights by $1-\epsilon$.
+Writing $f=\mathbb E[F(X,Y)\mid R]$, we obtain from the blow-up argument
+\[
+ (1-\epsilon)^3p+3\epsilon(1-\epsilon)^2 f\le\pi,\qquad
+ f-p\le\frac{\pi-p+\epsilon^2(3-2\epsilon)p}
+                    {3\epsilon(1-\epsilon)^2}.
+\]
+For $p<\pi$ close to $\pi$, take $\epsilon=\sqrt{\pi-p}$.
+For $p=\pi$, let $\epsilon$ tend to zero. The result now follows
+from~\eqref{eq:stationarity}.
+\end{proof}
+
+We may multiply~\eqref{eq:link} by the indicator of any event
+determined by the roots and then take expectations. We record a
+sufficient condition for the hypothesis of Lemma~\ref{lem:replace}
+which we will use twice.
+
+\begin{lemma}\label{lem:masks}
+Fix ordered roots $r_1,\ldots,r_j$. Give each vertex $x$ a label
+$u(x)$, and put $m(x,y)=\{i:e(r_i,x,y)=1\}$. For every pair of labels
+$a,b$, let $\mathcal M(a,b)=\mathcal M(b,a)$ be a family of subsets
+of $[j]$. Suppose that $\varnothing\notin\mathcal M(a,a)$ for every $a$
+and that
+\[
+ I\cap J\cap K\ne\varnothing
+ \quad\text{whenever}\quad
+ I\in\mathcal M(a,b),\ J\in\mathcal M(b,c),\ K\in\mathcal M(c,a),
+\]
+where the labels need not be distinct. Then the function
+$F(x,y)=\mathbf1\{m(x,y)\in\mathcal M(u(x),u(y))\}$ satisfies
+the hypothesis of Lemma~\ref{lem:replace}.
+\end{lemma}
+
+\begin{proof}
+Since $m(x,x)=\varnothing$, the function $F$ is loopless. If $xyz$
+is a triangle of $F$, some root forms an edge with each of $xy,yz,zx$.
+This root is distinct from $x,y,z$, since no edge contains a repeated
+vertex. If $xyz$ were an edge, these four vertices would form a
+tetrahedron.
+\end{proof}
+
+\subsection{Deletion averages}
+The intermediate thresholds used by the certificate are
+\[
+ L=\frac59,\quad H=\frac{278761}{500000},\quad
+ B=\frac{27843069}{50000000},\quad C=\frac{3480375148871}{6250000000000}.
+\]
+Thus \(L<U<C<B<H\). We shall first prove \(p\le B\) when \(p>L\). Write \(\partial J\) for the multiset of graphs obtained by
+deleting one position of \(J\), and \(\langle X\rangle_J\) for the
+average of \(X\) over this multiset. In particular the expected
+average is the expectation on one fewer independent sample.
+
+For a six-position graph \(h\), take the six integers \(A_i(h)\)
+from \texttt{by\_six} in \texttt{cert.json}, transported from its
+minimum representative. Missing rows are zero. The entries agree on
+automorphism orbits. Define
+\[
+ W_6(h)=1+10^{-12}\sum_{i\in h}A_i(h),\qquad
+ W_7(s)=\langle W_6\rangle_s,\qquad
+ \omega=\mathbb E W_6=\mathbb E W_7 .
+\]
+Checking the 964 representatives gives
+\begin{equation}\label{eq:weight}
+ 0.768402843822\le W_6(h)\le M:=1.182347555311.
+\end{equation}
+The same bounds hold for \(W_7\) and \(\omega\).
+The strict lower bound permits passage from a weighted inequality to
+a bound on \(p\). In the accompanying archive, the inner directory
+means the subdirectory of the main certificate containing
+\texttt{cert\_spread.json}. The outer directory contains
+\texttt{certificate19.json}. All array indices start at zero unless a
+different range is displayed.
+
+\input{base}
+\input{improvement}
+\appendix
+\input{links}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\input{references}
+\end{document}
